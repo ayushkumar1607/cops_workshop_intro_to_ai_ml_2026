@@ -1,0 +1,1454 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Introduction to AI-ML | Workshop 2026</title>
+
+  <!-- Pinned Reveal.js v5.2.1 CDN Assets -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/dist/reset.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/dist/reveal.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/dist/theme/black.css" id="theme" />
+
+  <!-- Workshop Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-deep: #040914;
+      --bg-mid: #081528;
+      --bg-card: rgba(10, 26, 48, 0.78);
+      --bg-card-alt: rgba(16, 24, 56, 0.78);
+      --cyan: #00d4ff;
+      --cyan-soft: rgba(0, 212, 255, 0.16);
+      --indigo: #7c3aed;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+      --rose: #ef4444;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border-glow: rgba(0, 212, 255, 0.32);
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      background: radial-gradient(circle at 50% 35%, #0c2240 0%, #061020 55%, #030710 100%);
+      overflow: hidden;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    /* Ambient AI/ML Cyber-Circuit Background Layer */
+    .ai-bg-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .ai-bg-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(0, 212, 255, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 212, 255, 0.045) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(ellipse at center, black 35%, transparent 85%);
+    }
+    .ai-bg-glow {
+      position: absolute;
+      width: 680px;
+      height: 680px;
+      border-radius: 50%;
+      filter: blur(110px);
+      opacity: 0.22;
+      animation: pulseGlow 9s ease-in-out infinite alternate;
+    }
+    .ai-bg-glow.one {
+      top: -180px;
+      left: -120px;
+      background: #00d4ff;
+    }
+    .ai-bg-glow.two {
+      bottom: -220px;
+      right: -120px;
+      background: #6d28d9;
+      animation-delay: 4.5s;
+    }
+    @keyframes pulseGlow {
+      0% { opacity: 0.16; transform: scale(0.96); }
+      100% { opacity: 0.28; transform: scale(1.06); }
+    }
+
+    /* Persistent HUD Chrome */
+    .hud-topbar {
+      position: fixed;
+      top: 14px;
+      left: 24px;
+      right: 24px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 20;
+      pointer-events: none;
+    }
+    .hud-brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .hud-brand img {
+      height: 38px;
+      border-radius: 6px;
+      border: 1px solid rgba(0, 212, 255, 0.35);
+      box-shadow: 0 0 14px rgba(0, 212, 255, 0.22);
+    }
+    .hud-nav-pill {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      background: rgba(0, 212, 255, 0.08);
+      border: 1px solid rgba(0, 212, 255, 0.28);
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+    .hud-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+    .hud-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 8px var(--cyan);
+      animation: blinkDot 2.2s infinite;
+    }
+    @keyframes blinkDot {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
+    }
+
+    /* Reveal Overrides */
+    .reveal {
+      z-index: 2;
+      color: var(--text-main);
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 24px;
+    }
+    .reveal .slides section {
+      padding: 54px 36px 24px 36px;
+      box-sizing: border-box;
+      height: 100%;
+    }
+    .reveal h1, .reveal h2, .reveal h3 {
+      font-family: 'Orbitron', 'Inter', sans-serif;
+      text-transform: none;
+      letter-spacing: 0.03em;
+      margin: 0 0 14px 0;
+      line-height: 1.15;
+    }
+    .reveal h1 {
+      font-size: 2.35em;
+      font-weight: 800;
+    }
+    .reveal h2 {
+      font-size: 1.45em;
+      font-weight: 700;
+      color: #ffffff;
+    }
+    .reveal h3 {
+      font-size: 0.95em;
+      font-weight: 700;
+      color: var(--cyan);
+    }
+    .accent {
+      color: var(--cyan);
+    }
+    .circuit-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    .circuit-line {
+      width: 90px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--cyan));
+      position: relative;
+    }
+    .circuit-line.right {
+      background: linear-gradient(90deg, var(--cyan), transparent);
+    }
+    .circuit-line::after {
+      content: '';
+      position: absolute;
+      right: -4px;
+      top: -3px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      border: 2px solid var(--cyan);
+      background: var(--bg-deep);
+    }
+    .circuit-line.right::after {
+      right: auto;
+      left: -4px;
+    }
+
+    /* Cards & Layout Grids */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+    .grid-2-asym {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 26px;
+      align-items: center;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      align-items: stretch;
+    }
+    .grid-2x2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-glow);
+      border-radius: 16px;
+      padding: 20px 22px;
+      text-align: left;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      backdrop-filter: blur(8px);
+    }
+    .card-purple {
+      background: var(--bg-card-alt);
+      border: 1px solid rgba(124, 58, 237, 0.42);
+    }
+    .badge-letter {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 11px;
+      background: var(--cyan);
+      color: #04111f;
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 800;
+      font-size: 22px;
+      margin-bottom: 10px;
+      box-shadow: 0 0 18px rgba(0, 212, 255, 0.45);
+    }
+    .pill-banner {
+      display: inline-block;
+      background: linear-gradient(135deg, rgba(0, 212, 255, 0.14), rgba(14, 116, 144, 0.25));
+      border: 1px solid rgba(0, 212, 255, 0.38);
+      border-radius: 16px;
+      padding: 14px 20px;
+      font-size: 0.78em;
+      line-height: 1.45;
+      color: #e2e8f0;
+    }
+    .section-tag {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      background: rgba(0, 212, 255, 0.1);
+      border: 1px solid rgba(0, 212, 255, 0.3);
+      border-radius: 999px;
+      padding: 4px 12px;
+      margin-bottom: 8px;
+    }
+
+    /* Hero Cyber Frame (Slides 1 & 25) */
+    .cyber-hero-frame {
+      margin: 26px auto 18px auto;
+      max-width: 900px;
+      padding: 42px 48px;
+      border: 2px solid var(--cyan);
+      border-radius: 18px;
+      background: linear-gradient(145deg, rgba(6, 24, 46, 0.86), rgba(4, 12, 26, 0.92));
+      box-shadow: 0 0 42px rgba(0, 212, 255, 0.18), inset 0 0 28px rgba(0, 212, 255, 0.08);
+      position: relative;
+    }
+    .cyber-hero-frame::before {
+      content: '2026';
+      position: absolute;
+      bottom: 14px;
+      left: 34px;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: #e2e8f0;
+      letter-spacing: 0.14em;
+    }
+    .cyber-hero-frame::after {
+      content: '';
+      position: absolute;
+      bottom: 16px;
+      left: 120px;
+      width: 72px;
+      height: 14px;
+      background: repeating-linear-gradient(-55deg, var(--cyan), var(--cyan) 18px, transparent 18px, transparent 28px);
+    }
+    .presenters-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 34px;
+      padding: 0 20px;
+      font-size: 0.72em;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+    }
+    .presenter-item {
+      text-align: center;
+      border-bottom: 1px solid rgba(0, 212, 255, 0.35);
+      padding-bottom: 6px;
+    }
+    .presenter-item span {
+      display: block;
+      color: var(--cyan);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.86em;
+      margin-top: 3px;
+    }
+
+    /* Tables */
+    .reveal table.ml-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.56em;
+      background: rgba(8, 20, 40, 0.86);
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid rgba(0, 212, 255, 0.28);
+    }
+    .reveal table.ml-table th {
+      background: rgba(0, 212, 255, 0.16);
+      color: #ffffff;
+      font-weight: 700;
+      padding: 8px 10px;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      text-align: center;
+    }
+    .reveal table.ml-table td {
+      padding: 7px 10px;
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      text-align: center;
+      color: #e2e8f0;
+    }
+    .nan-cell {
+      background: rgba(239, 68, 68, 0.88);
+      color: #ffffff !important;
+      font-weight: 700;
+      border-radius: 4px;
+    }
+    .th-drop { background: rgba(180, 83, 9, 0.55) !important; color: #fbbf24 !important; }
+    .th-fill { background: rgba(153, 27, 27, 0.55) !important; color: #fca5a5 !important; }
+    .th-adv { background: rgba(107, 33, 168, 0.55) !important; color: #d8b4fe !important; }
+    .th-col { background: rgba(30, 64, 175, 0.55) !important; color: #93c5fd !important; }
+
+    /* Math Boxes */
+    .math-box {
+      background: rgba(4, 12, 26, 0.9);
+      border: 1px solid rgba(0, 212, 255, 0.4);
+      border-radius: 12px;
+      padding: 14px 22px;
+      font-family: 'JetBrains Mono', 'Cambria Math', serif;
+      font-size: 0.95em;
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 0 22px rgba(0, 212, 255, 0.14);
+    }
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 4px;
+      font-size: 0.86em;
+    }
+    .frac .num {
+      border-bottom: 2px solid #e2e8f0;
+      padding: 0 6px 2px 6px;
+    }
+    .frac .den {
+      padding: 2px 6px 0 6px;
+    }
+
+    /* Lists & Images */
+    .reveal ul.clean-list {
+      list-style: none !important;
+      list-style-type: none !important;
+      margin: 0;
+      padding: 0;
+      text-align: left;
+    }
+    .reveal sub {
+      font-size: 0.68em;
+      vertical-align: sub;
+      line-height: 0;
+    }
+    .reveal sup {
+      font-size: 0.68em;
+      vertical-align: super;
+      line-height: 0;
+    }
+    .clean-list li {
+      position: relative;
+      padding-left: 22px;
+      margin-bottom: 12px;
+      font-size: 0.78em;
+      line-height: 1.42;
+    }
+    .clean-list li::before {
+      content: '▸';
+      position: absolute;
+      left: 0;
+      color: var(--cyan);
+      font-weight: 700;
+    }
+    .asset-frame {
+      border-radius: 14px;
+      border: 1px solid rgba(0, 212, 255, 0.35);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+      background: #071222;
+      object-fit: contain;
+    }
+    .svg-panel {
+      background: rgba(6, 17, 34, 0.82);
+      border: 1px solid rgba(0, 212, 255, 0.28);
+      border-radius: 14px;
+      padding: 12px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.38);
+    }
+    .reveal .slide-number {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      color: var(--cyan);
+      background: rgba(6, 17, 34, 0.75);
+      border: 1px solid rgba(0, 212, 255, 0.25);
+      border-radius: 6px;
+      padding: 3px 8px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Ambient AI/ML Cyber Background -->
+  <div class="ai-bg-layer" aria-hidden="true">
+    <div class="ai-bg-grid"></div>
+    <div class="ai-bg-glow one"></div>
+    <div class="ai-bg-glow two"></div>
+  </div>
+
+  <!-- Persistent Workshop HUD -->
+  <div class="hud-topbar">
+    <div class="hud-brand">
+      <img src="./assets/cops-logo.png" alt="COPS Logo" />
+      <span class="hud-nav-pill">AI / ML Workshop • 2026</span>
+    </div>
+    <div class="hud-right">
+      <span class="hud-dot"></span>
+      <span>COPS • INTRODUCTION TO AI-ML</span>
+    </div>
+  </div>
+
+  <div class="reveal">
+    <div class="slides">
+
+      <!-- SLIDE 1: Title -->
+      <section data-transition="convex" data-background-transition="fade">
+        <div class="cyber-hero-frame">
+          <p class="fragment fade-up" style="font-family:'Orbitron',sans-serif; font-size:0.95em; letter-spacing:0.18em; color:#cbd5e1; margin-bottom:10px;">
+            INTRODUCTION TO
+          </p>
+          <h1 class="fragment fade-up" style="font-size:2.9em; color:#ffffff; text-shadow:0 0 24px rgba(0,212,255,0.45);">
+            AI-ML
+          </h1>
+        </div>
+        <div class="presenters-bar fragment fade-up">
+          <div class="presenter-item">ARYAN KADAM<span>+91 8767514656</span></div>
+          <div class="presenter-item">AYUSH KUMAR<span>+91 7004637997</span></div>
+          <div class="presenter-item">HARSH SINGH<span>+91 830372373`</span></div>
+        </div>
+        <aside class="notes">Welcome everyone to the 2026 Introduction to AI-ML Workshop by COPS. Introduce speakers Aryan Kadam, Ayush Kumar, and Harsh Singh.</aside>
+      </section>
+
+      <!-- SLIDE 2: Meme -->
+      <section data-transition="slide" data-background-transition="fade">
+        <div style="display:flex; justify-content:center; align-items:center; height:610px;">
+          <img class="asset-frame fragment fade-up" src="./assets/slide02-meme.png" alt="ML/AI vs DSA vs Mathematics Meme" style="max-height:595px; max-width:90%;" />
+        </div>
+        <aside class="notes">Icebreaker meme: Many newcomers jump straight into ML/AI while forgetting DSA and Mathematics—we will ground our intuition in the core math and data foundations today.</aside>
+      </section>
+
+      <!-- SLIDE 3: AI > ML > DL -->
+      <section data-transition="convex" data-background-transition="fade">
+        <div class="grid-2" style="height:590px;">
+          <div class="svg-panel fragment fade-up" style="display:flex; justify-content:center; align-items:center;">
+            <svg viewBox="0 0 420 420" width="400" height="400" aria-label="Nested Venn Diagram of AI, ML, and Deep Learning">
+              <defs>
+                <radialGradient id="aiRing" cx="50%" cy="40%" r="60%">
+                  <stop offset="0%" stop-color="#0ea5e9" stop-opacity="0.30"/>
+                  <stop offset="100%" stop-color="#0369a1" stop-opacity="0.52"/>
+                </radialGradient>
+                <radialGradient id="mlRing" cx="50%" cy="45%" r="55%">
+                  <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.35"/>
+                  <stop offset="100%" stop-color="#0284c7" stop-opacity="0.58"/>
+                </radialGradient>
+                <radialGradient id="dlRing" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.45"/>
+                  <stop offset="100%" stop-color="#0891b2" stop-opacity="0.68"/>
+                </radialGradient>
+              </defs>
+              <circle cx="210" cy="210" r="190" fill="url(#aiRing)" stroke="#38bdf8" stroke-width="2.5"/>
+              <text x="210" y="72" text-anchor="middle" fill="#f8fafc" font-size="22" font-weight="700">Artificial Intelligence</text>
+              <circle cx="210" cy="252" r="144" fill="url(#mlRing)" stroke="#7dd3fc" stroke-width="2.5"/>
+              <text x="210" y="164" text-anchor="middle" fill="#f8fafc" font-size="21" font-weight="700">Machine Learning</text>
+              <circle cx="210" cy="296" r="98" fill="url(#dlRing)" stroke="#a5f3fc" stroke-width="2.5"/>
+              <text x="210" y="302" text-anchor="middle" fill="#ffffff" font-size="20" font-weight="700">Deep Learning</text>
+            </svg>
+          </div>
+          <div>
+            <ul class="clean-list" style="font-size:1.05em;">
+              <li class="fragment fade-up"><strong class="accent">Artificial Intelligence (AI):</strong> Enables machines to perform tasks that typically require human intelligence.</li>
+              <li class="fragment fade-up"><strong class="accent">Machine Learning (ML):</strong> A subset of AI that allows machines to learn patterns from data and make predictions.</li>
+              <li class="fragment fade-up"><strong class="accent">Deep Learning (DL):</strong> A subset of ML that uses multi-layered neural networks to learn complex patterns.</li>
+            </ul>
+          </div>
+        </div>
+        <aside class="notes">Explain the hierarchy: AI is the broadest umbrella, Machine Learning is a subset that learns from data, and Deep Learning is a specialized subset of ML using multi-layered neural networks.</aside>
+      </section>
+
+      <!-- SLIDE 4: AI, ML & Data Science -->
+      <section data-transition="slide" data-background-transition="fade">
+        <div class="circuit-title">
+          <span class="circuit-line"></span>
+          <h2 style="font-size:1.18em; margin:0;">AI, MACHINE LEARNING &amp; DATA SCIENCE:<br><span class="accent">UNDERSTANDING THE DIFFERENCE</span></h2>
+          <span class="circuit-line right"></span>
+        </div>
+        <div class="grid-3" style="margin-top:26px;">
+          <div class="card fragment fade-up">
+            <div class="badge-letter">A</div>
+            <h3>Artificial Intelligence (AI)</h3>
+            <p style="font-size:0.74em; line-height:1.5; color:#cbd5e1;">Artificial Intelligence (AI) is the broad concept of creating machines that can perform tasks requiring human-like intelligence.</p>
+          </div>
+          <div class="card fragment fade-up">
+            <div class="badge-letter">B</div>
+            <h3>Machine Learning (ML)</h3>
+            <p style="font-size:0.74em; line-height:1.5; color:#cbd5e1;">Machine Learning (ML) is a subset of AI where algorithms learn from data to make predictions or decisions without explicit programming.</p>
+          </div>
+          <div class="card fragment fade-up">
+            <div class="badge-letter">C</div>
+            <h3>Data Science (DS)</h3>
+            <p style="font-size:0.74em; line-height:1.5; color:#cbd5e1;">Data Science (DS) is an interdisciplinary field that uses scientific methods, processes, and algorithms to extract knowledge and insights from data, often using ML and AI as tools.</p>
+          </div>
+        </div>
+        <aside class="notes">Clarify the distinction between AI (intelligent behavior), ML (learning from data without explicit rules), and Data Science (extracting insights from data using statistics, ML, and AI).</aside>
+      </section>
+
+      <!-- SLIDE 5: Applications of AI/ML -->
+      <section data-transition="convex" data-background-transition="fade">
+        <div class="grid-2-asym" style="height:590px;">
+          <div class="card" style="display:grid; grid-template-columns:1fr 1fr; gap:14px; align-items:center; justify-items:center; padding:18px;">
+            <img class="asset-frame fragment fade-up" src="./assets/slide05-robot.png" alt="Autonomous Delivery Robot" style="height:125px; width:100%; object-fit:cover;" />
+            <!-- Candlestick Chart SVG -->
+            <div class="svg-panel fragment fade-up" style="width:100%; height:125px; display:flex; align-items:center; justify-content:center;">
+              <svg viewBox="0 0 200 100" width="180" height="90" aria-label="Financial Candlestick Chart">
+                <g stroke-width="2">
+                  <line x1="20" y1="25" x2="20" y2="85" stroke="#ef4444"/><rect x="16" y="40" width="8" height="30" fill="#ef4444"/>
+                  <line x1="40" y1="18" x2="40" y2="70" stroke="#10b981"/><rect x="36" y="30" width="8" height="26" fill="#10b981"/>
+                  <line x1="60" y1="22" x2="60" y2="76" stroke="#10b981"/><rect x="56" y="34" width="8" height="24" fill="#10b981"/>
+                  <line x1="80" y1="30" x2="80" y2="82" stroke="#ef4444"/><rect x="76" y="44" width="8" height="24" fill="#ef4444"/>
+                  <line x1="100" y1="12" x2="100" y2="62" stroke="#10b981"/><rect x="96" y="22" width="8" height="26" fill="#10b981"/>
+                  <line x1="120" y1="20" x2="120" y2="72" stroke="#ef4444"/><rect x="116" y="30" width="8" height="26" fill="#ef4444"/>
+                  <line x1="140" y1="16" x2="140" y2="64" stroke="#10b981"/><rect x="136" y="24" width="8" height="22" fill="#10b981"/>
+                  <line x1="160" y1="24" x2="160" y2="74" stroke="#10b981"/><rect x="156" y="32" width="8" height="26" fill="#10b981"/>
+                  <line x1="180" y1="14" x2="180" y2="62" stroke="#ef4444"/><rect x="176" y="24" width="8" height="24" fill="#ef4444"/>
+                </g>
+              </svg>
+            </div>
+            <img class="asset-frame fragment fade-up" src="./assets/slide05-google-lens.png" alt="Google Lens" style="height:64px; padding:6px; background:#fff;" />
+            <img class="asset-frame fragment fade-up" src="./assets/slide05-netflix.png" alt="Netflix" style="height:56px; padding:8px 14px;" />
+            <img class="asset-frame fragment fade-up" src="./assets/slide05-openai.png" alt="OpenAI" style="height:64px; padding:6px 12px;" />
+            <!-- Face ID SVG -->
+            <div class="svg-panel fragment fade-up" style="width:92px; height:92px; display:flex; align-items:center; justify-content:center; background:#f8fafc;">
+              <svg viewBox="0 0 80 80" width="70" height="70" aria-label="Face Recognition">
+                <path d="M12 24V14a4 4 0 0 1 4-4h10M54 10h10a4 4 0 0 1 4 4v10M68 56v10a4 4 0 0 1-4 4H54M26 70H16a4 4 0 0 1-4-4V56" fill="none" stroke="#0f172a" stroke-width="4" stroke-linecap="round"/>
+                <line x1="28" y1="28" x2="28" y2="36" stroke="#0f172a" stroke-width="4" stroke-linecap="round"/>
+                <line x1="52" y1="28" x2="52" y2="36" stroke="#0f172a" stroke-width="4" stroke-linecap="round"/>
+                <path d="M40 28v16h-4" fill="none" stroke="#0f172a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M30 52c3 5 17 5 20 0" fill="none" stroke="#0f172a" stroke-width="4" stroke-linecap="round"/>
+              </svg>
+            </div>
+          </div>
+          <div style="text-align:left;">
+            <h2 style="margin-bottom:14px;">APPLICATIONS OF <span class="accent">AI/ML</span></h2>
+            <ul class="clean-list" style="columns:1; font-size:0.98em;">
+              <li class="fragment fade-up">Healthcare</li>
+              <li class="fragment fade-up">Finance</li>
+              <li class="fragment fade-up">Retail</li>
+              <li class="fragment fade-up">Automotive</li>
+              <li class="fragment fade-up">Manufacturing</li>
+              <li class="fragment fade-up">Entertainment</li>
+              <li class="fragment fade-up">Security</li>
+              <li class="fragment fade-up">Agriculture</li>
+              <li class="fragment fade-up">Customer Service</li>
+              <li class="fragment fade-up">Space &amp; Science</li>
+            </ul>
+          </div>
+        </div>
+        <aside class="notes">Highlight real-world AI/ML applications across robotics, algorithmic trading, computer vision (Google Lens, Face ID), recommendations (Netflix), generative AI (OpenAI), and 10 major industries.</aside>
+      </section>
+
+      <!-- SLIDE 6: Types of Machine Learning -->
+      <section data-transition="slide" data-background-transition="fade">
+        <div class="circuit-title">
+          <span class="circuit-line"></span>
+          <h2 style="margin:0;">TYPES OF <span class="accent">MACHINE LEARNING</span></h2>
+          <span class="circuit-line right"></span>
+        </div>
+        <div class="grid-3" style="margin-top:20px;">
+          <div class="card fragment fade-up">
+            <div style="display:flex; align-items:center; gap:12px; margin-bottom:12px;">
+              <span class="badge-letter" style="margin:0;">A</span>
+              <h3 style="margin:0; color:#fff;">SUPERVISED LEARNING</h3>
+            </div>
+            <ul class="clean-list">
+              <li>Training model on a labeled data.</li>
+              <li>Each datapoint has a correct output.</li>
+              <li>Commonly applied in tasks like classification (e.g., identifying spam emails) and regression (e.g., estimating housing prices).</li>
+            </ul>
+          </div>
+          <div class="card fragment fade-up">
+            <div style="display:flex; align-items:center; gap:12px; margin-bottom:12px;">
+              <span class="badge-letter" style="margin:0;">B</span>
+              <h3 style="margin:0; color:#fff;">UNSUPERVISED LEARNING</h3>
+            </div>
+            <ul class="clean-list">
+              <li>Training model on UNlabeled data.</li>
+              <li>THERE IS A HIDDEN PATTERN IN THE DATA</li>
+              <li>MODEL LEARNS TO IDENTIFY THESE PATTERNS</li>
+            </ul>
+          </div>
+          <div class="card fragment fade-up">
+            <div style="display:flex; align-items:center; gap:12px; margin-bottom:12px;">
+              <span class="badge-letter" style="margin:0;">C</span>
+              <h3 style="margin:0; color:#fff;">REINFORCEMENT LEARNING</h3>
+            </div>
+            <ul class="clean-list">
+              <li>AI AGENTS RECIEVES REWARDS / PENALTIES BASED ON ITS ACTIONS.</li>
+              <li>AGENNTS TRY’S TO MAXIMISE ITS REWARD.</li>
+              <li>BASED ON TRIAL AND ERROR.</li>
+            </ul>
+          </div>
+        </div>
+        <aside class="notes">Compare the three paradigms: Supervised (labeled data), Unsupervised (unlabeled data, discovering hidden patterns), and Reinforcement Learning (agents learning via rewards and penalties).</aside>
+      </section>
+
+      <!-- SLIDE 7: Types of ML Training Meme -->
+      <section data-transition="convex" data-background-transition="fade">
+        <div style="display:flex; justify-content:center; align-items:center; height:600px;">
+          <img class="asset-frame fragment fade-up" src="./assets/slide07-meme.png" alt="Types of Machine Learning Training Meme" style="max-height:580px; max-width:90%;" />
+        </div>
+        <aside class="notes">Quick meme recap of Supervised vs. Unsupervised vs. Reinforcement Learning.</aside>
+      </section>
+
+      <!-- SLIDE 8: ML Algorithms -->
+      <section data-transition="slide" data-background-transition="fade">
+        <h2 class="accent" style="margin-bottom:26px;">ML Algorithms</h2>
+        <div class="grid-3">
+          <!-- Linear Regression SVG -->
+          <div class="svg-panel fragment fade-up">
+            <h3 style="margin-bottom:8px;">Linear Regression</h3>
+            <svg viewBox="0 0 300 240" width="100%" height="230" aria-label="Linear Regression Plot">
+              <line x1="35" y1="205" x2="275" y2="205" stroke="#94a3b8" stroke-width="2.5"/>
+              <line x1="35" y1="205" x2="35" y2="20" stroke="#94a3b8" stroke-width="2.5"/>
+              <line x1="45" y1="190" x2="260" y2="38" stroke="#ef4444" stroke-width="3.5"/>
+              <g fill="#10b981">
+                <circle cx="58" cy="160" r="5"/><circle cx="78" cy="142" r="5"/><circle cx="88" cy="175" r="5"/>
+                <circle cx="102" cy="112" r="5"/><circle cx="122" cy="135" r="5"/><circle cx="138" cy="95" r="5"/>
+                <circle cx="152" cy="118" r="5"/><circle cx="170" cy="78" r="5"/><circle cx="188" cy="98" r="5"/>
+                <circle cx="205" cy="58" r="5"/><circle cx="222" cy="72" r="5"/><circle cx="242" cy="48" r="5"/>
+              </g>
+            </svg>
+          </div>
+          <!-- Logistic Regression SVG -->
+          <div class="svg-panel fragment fade-up">
+            <h3 style="margin-bottom:8px;">Logistic Regression</h3>
+            <svg viewBox="0 0 300 240" width="100%" height="230" aria-label="Logistic Regression Sigmoid Plot">
+              <line x1="45" y1="205" x2="280" y2="205" stroke="#94a3b8" stroke-width="2"/>
+              <line x1="45" y1="205" x2="45" y2="20" stroke="#94a3b8" stroke-width="2"/>
+              <line x1="45" y1="45" x2="275" y2="45" stroke="#475569" stroke-dasharray="4 4" stroke-width="1.5"/>
+              <text x="16" y="50" fill="#cbd5e1" font-size="12">Y=1</text>
+              <text x="16" y="205" fill="#cbd5e1" font-size="12">Y=0</text>
+              <text x="230" y="224" fill="#cbd5e1" font-size="12">X-Axis</text>
+              <path d="M52 200 C130 200, 150 45, 265 45" fill="none" stroke="#00d4ff" stroke-width="4"/>
+              <g fill="#ef4444">
+                <circle cx="62" cy="198" r="4"/><circle cx="78" cy="198" r="4"/><circle cx="95" cy="197" r="4"/><circle cx="112" cy="196" r="4"/>
+                <circle cx="188" cy="46" r="4"/><circle cx="208" cy="45" r="4"/><circle cx="228" cy="45" r="4"/><circle cx="248" cy="45" r="4"/>
+              </g>
+            </svg>
+          </div>
+          <!-- Decision Tree SVG -->
+          <div class="svg-panel fragment fade-up">
+            <h3 style="margin-bottom:8px;">Decision Tree</h3>
+            <svg viewBox="0 0 300 240" width="100%" height="230" aria-label="Decision Tree Diagram">
+              <g stroke="#64748b" stroke-width="1.8">
+                <line x1="150" y1="36" x2="60" y2="95"/><line x1="150" y1="36" x2="120" y2="95"/>
+                <line x1="150" y1="36" x2="180" y2="95"/><line x1="150" y1="36" x2="245" y2="95"/>
+                <line x1="60" y1="95" x2="40" y2="150"/><line x1="60" y1="95" x2="80" y2="150"/>
+                <line x1="120" y1="95" x2="120" y2="195"/>
+                <line x1="180" y1="95" x2="160" y2="150"/><line x1="180" y1="95" x2="200" y2="150"/>
+                <line x1="245" y1="95" x2="245" y2="195"/>
+                <line x1="40" y1="150" x2="40" y2="195"/><line x1="80" y1="150" x2="80" y2="195"/>
+                <line x1="160" y1="150" x2="160" y2="195"/><line x1="200" y1="150" x2="200" y2="195"/>
+              </g>
+              <circle cx="150" cy="36" r="14" fill="#00d4ff"/>
+              <g fill="#f59e0b">
+                <circle cx="60" cy="95" r="8"/><circle cx="120" cy="95" r="8"/><circle cx="180" cy="95" r="8"/><circle cx="245" cy="95" r="8"/>
+                <circle cx="40" cy="150" r="7"/><circle cx="80" cy="150" r="7"/><circle cx="160" cy="150" r="7"/><circle cx="200" cy="150" r="7"/>
+              </g>
+              <g fill="#3b82f6">
+                <circle cx="40" cy="195" r="7"/><circle cx="80" cy="195" r="7"/><circle cx="120" cy="195" r="7"/>
+                <circle cx="160" cy="195" r="7"/><circle cx="200" cy="195" r="7"/><circle cx="245" cy="195" r="7"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+        <aside class="notes">Overview of three foundational ML algorithms we encounter: Linear Regression, Logistic Regression, and Decision Trees.</aside>
+      </section>
+
+      <!-- SLIDE 9: Inside a Model -->
+      <section data-transition="convex" data-background-transition="fade">
+        <div class="grid-2" style="height:590px;">
+          <div style="text-align:left;">
+            <h2 style="margin-bottom:16px;">INSIDE A <span class="accent">MODEL</span></h2>
+            <div class="pill-banner fragment fade-up" style="width:100%; box-sizing:border-box; font-weight:600; margin-bottom:26px;">
+              DATA (INPUTS)) * WEIGHTS (MATRICES) + BIAS = PREDICTIONS (OUTPUTS)
+            </div>
+            <h3 class="fragment fade-up" style="font-size:1.05em; color:#fff; margin-bottom:10px;">WHAT IS DATA?</h3>
+            <div class="pill-banner fragment fade-up" style="width:100%; box-sizing:border-box;">
+              DATA IS A RAW INFORMATION - NUMBERS , TEXT , IMAGES , AUDIO ETC . THAT MACHINES CAN PROCESS TO FIND PATTERNS AND MAKE PREDICTIONS
+            </div>
+          </div>
+          <div style="display:flex; justify-content:center; align-items:center;">
+            <img class="asset-frame fragment fade-up" src="./assets/slide09-neural-net.png" alt="Neural Network Weights and Layers" style="max-width:100%; max-height:430px;" />
+          </div>
+        </div>
+        <aside class="notes">Inside a model, inputs are multiplied by learned weight matrices plus a bias term to produce predictions. Data is the raw information (numbers, text, images, audio) feeding that computation.</aside>
+      </section>
+
+      <!-- SLIDE 10: The Data Pipeline -->
+      <section data-transition="slide" data-background-transition="fade">
+        <h2 style="margin-bottom:46px;">THE DATA <span class="accent">PIPELINE</span></h2>
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:40px;">
+          <div class="card fragment fade-up" style="flex:1; text-align:center; padding:22px 12px;">
+            <svg viewBox="0 0 64 64" width="58" height="58"><circle cx="14" cy="16" r="5" fill="none" stroke="#00d4ff" stroke-width="2.5"/><circle cx="14" cy="32" r="5" fill="none" stroke="#00d4ff" stroke-width="2.5"/><circle cx="14" cy="48" r="5" fill="none" stroke="#00d4ff" stroke-width="2.5"/><path d="M20 16h8v32h-8M28 32h10" fill="none" stroke="#00d4ff" stroke-width="2.5"/><ellipse cx="48" cy="24" rx="10" ry="4" fill="none" stroke="#f8fafc" stroke-width="2.5"/><path d="M38 24v16c0 2.2 4.5 4 10 4s10-1.8 10-4V24" fill="none" stroke="#f8fafc" stroke-width="2.5"/></svg>
+            <p style="font-size:0.74em; font-weight:600; margin:12px 0 0 0;">Data Input</p>
+          </div>
+          <span class="accent fragment fade-up" style="font-size:1.3em;">→</span>
+          <div class="card fragment fade-up" style="flex:1; text-align:center; padding:22px 12px;">
+            <svg viewBox="0 0 64 64" width="58" height="58"><ellipse cx="26" cy="16" rx="14" ry="5" fill="none" stroke="#f8fafc" stroke-width="2.5"/><path d="M12 16v28c0 2.8 6.3 5 14 5M40 16v12" fill="none" stroke="#f8fafc" stroke-width="2.5"/><circle cx="42" cy="42" r="14" fill="rgba(0,212,255,0.12)" stroke="#00d4ff" stroke-width="2.5"/><path d="M36 48l12-12" stroke="#00d4ff" stroke-width="2.5"/></svg>
+            <p style="font-size:0.74em; font-weight:600; margin:12px 0 0 0;">Data Cleaning</p>
+          </div>
+          <span class="accent fragment fade-up" style="font-size:1.3em;">→</span>
+          <div class="card fragment fade-up" style="flex:1; text-align:center; padding:22px 12px;">
+            <svg viewBox="0 0 64 64" width="58" height="58"><circle cx="24" cy="24" r="10" fill="none" stroke="#00d4ff" stroke-width="2.5"/><circle cx="42" cy="42" r="10" fill="none" stroke="#f8fafc" stroke-width="2.5"/><path d="M18 46h10M36 18h10" stroke="#00d4ff" stroke-width="2.5"/></svg>
+            <p style="font-size:0.74em; font-weight:600; margin:12px 0 0 0;">Pre-processing</p>
+          </div>
+          <span class="accent fragment fade-up" style="font-size:1.3em;">→</span>
+          <div class="card fragment fade-up" style="flex:1; text-align:center; padding:22px 12px;">
+            <svg viewBox="0 0 64 64" width="58" height="58"><ellipse cx="32" cy="14" rx="12" ry="4" fill="none" stroke="#00d4ff" stroke-width="2.5"/><path d="M20 14v12c0 2.2 5.4 4 12 4s12-1.8 12-4V14" fill="none" stroke="#00d4ff" stroke-width="2.5"/><path d="M32 30v8M18 38h28M18 38v6M46 38v6" stroke="#f8fafc" stroke-width="2.5"/><rect x="10" y="44" width="16" height="12" rx="2" fill="none" stroke="#f8fafc" stroke-width="2"/><rect x="38" y="44" width="16" height="12" rx="2" fill="none" stroke="#f8fafc" stroke-width="2"/></svg>
+            <p style="font-size:0.74em; font-weight:600; margin:12px 0 0 0;">Model Training</p>
+          </div>
+          <span class="accent fragment fade-up" style="font-size:1.3em;">→</span>
+          <div class="card fragment fade-up" style="flex:1; text-align:center; padding:22px 12px;">
+            <svg viewBox="0 0 64 64" width="58" height="58"><polygon points="32,8 44,15 44,29 32,36 20,29 20,15" fill="none" stroke="#00d4ff" stroke-width="2.3"/><polygon points="20,29 32,36 32,50 20,57 8,50 8,36" fill="none" stroke="#f8fafc" stroke-width="2.3"/><polygon points="44,29 56,36 56,50 44,57 32,50 32,36" fill="none" stroke="#f8fafc" stroke-width="2.3"/></svg>
+            <p style="font-size:0.74em; font-weight:600; margin:12px 0 0 0;">Deployment</p>
+          </div>
+        </div>
+        <aside class="notes">Walk through the end-to-end ML data pipeline: Data Input, Data Cleaning, Pre-processing, Model Training, and Deployment.</aside>
+      </section>
+
+      <!-- SLIDE 11: Handling Missing Values -->
+      <section data-transition="convex" data-background-transition="fade">
+        <div class="circuit-title">
+          <span class="circuit-line"></span>
+          <h2 style="margin:0;">HANDLING <span class="accent">MISSING VALUES</span></h2>
+          <span class="circuit-line right"></span>
+        </div>
+        <div class="grid-2" style="gap:18px; margin-top:14px; align-items:start;">
+          <!-- Left Dataset Table -->
+          <div class="fragment fade-up">
+            <table class="ml-table">
+              <thead>
+                <tr>
+                  <th></th><th>School ID</th><th>Name</th><th>Address</th><th>City</th><th>Subject</th><th>Marks</th><th>Rank</th><th>Grade</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>0</td><td>101.0</td><td>Alice</td><td>123 Main St</td><td>Los Angeles</td><td>Math</td><td>85.0</td><td>2</td><td>B</td></tr>
+                <tr><td>1</td><td>102.0</td><td>Bob</td><td>456 Oak Ave</td><td>New York</td><td>English</td><td>92.0</td><td>1</td><td>A</td></tr>
+                <tr><td>2</td><td>103.0</td><td>Charlie</td><td>789 Pine Ln</td><td>Houston</td><td>Science</td><td>78.0</td><td>4</td><td>C</td></tr>
+                <tr><td>3</td><td class="nan-cell">NaN</td><td>David</td><td>101 Elm St</td><td>Los Angeles</td><td>Math</td><td>89.0</td><td>3</td><td>B</td></tr>
+                <tr><td>4</td><td>105.0</td><td>Eva</td><td class="nan-cell">NaN</td><td>Miami</td><td>History</td><td class="nan-cell">NaN</td><td>8</td><td>D</td></tr>
+                <tr><td>5</td><td>106.0</td><td>Frank</td><td>222 Maple Rd</td><td class="nan-cell">NaN</td><td>Math</td><td>95.0</td><td>1</td><td>A</td></tr>
+                <tr><td>6</td><td>107.0</td><td>Grace</td><td>444 Cedar Blvd</td><td>Houston</td><td>Science</td><td>80.0</td><td>5</td><td>C</td></tr>
+                <tr><td>7</td><td>108.0</td><td>Henry</td><td>555 Birch Dr</td><td>New York</td><td>English</td><td>88.0</td><td>3</td><td>B</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <!-- Right Methods Comparison Table -->
+          <div class="fragment fade-up">
+            <table class="ml-table" style="font-size:0.55em;">
+              <thead>
+                <tr>
+                  <th>Method</th>
+                  <th class="th-drop">Drop</th>
+                  <th class="th-fill">Fill (Imputation)</th>
+                  <th class="th-adv">Advanced Imputation</th>
+                  <th class="th-col">Drop Column</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style="color:#60a5fa; font-weight:700;">Description</td>
+                  <td>Remove rows/columns with missing values.</td>
+                  <td>Replace missing data with estimated values.</td>
+                  <td>KNN or Regression to predict missing values.</td>
+                  <td>Remove the column with many missing values.</td>
+                </tr>
+                <tr>
+                  <td style="color:#fbbf24; font-weight:700;">Use Case</td>
+                  <td>Very few missing entries.</td>
+                  <td>Some missing cells.</td>
+                  <td>Some missing cells.</td>
+                  <td>Many missing values in a column.</td>
+                </tr>
+                <tr>
+                  <td style="color:#4ade80; font-weight:700;">Risk</td>
+                  <td>May lose important data.</td>
+                  <td>None</td>
+                  <td>None</td>
+                  <td>May lose important data.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <aside class="notes">Show real-world NaN values in a student dataset and compare four strategies: Drop rows, Fill/Imputation, Advanced Imputation (KNN/Regression), and Drop Column.</aside>
+      </section>
+
+      <!-- SLIDE 12: What is an Outlier? (auto-animate start) -->
+      <section data-auto-animate data-transition="slide" data-background-transition="fade">
+        <div data-id="outlier-badge" class="section-tag">Data Cleaning • Outliers</div>
+        <div class="grid-2x2" style="margin-top:8px;">
+          <div class="card card-purple fragment fade-up">
+            <h3 data-id="outlier-title" style="color:#c4b5fd; text-decoration:underline;">WHAT IS AN OUTLIER?</h3>
+            <p style="font-size:0.76em; line-height:1.48;">An outlier is a data point that differs significantly from other observations in a dataset.</p>
+          </div>
+          <div class="card card-purple fragment fade-up">
+            <h3 style="color:#c4b5fd; text-decoration:underline;">Effects of Outliers</h3>
+            <p style="font-size:0.76em; line-height:1.48;">Outliers can skew statistical analyses and lead to misleading results.</p>
+          </div>
+          <div class="card card-purple fragment fade-up">
+            <h3 style="color:#c4b5fd; text-decoration:underline;">Why Do Outliers Occur?</h3>
+            <ul class="clean-list">
+              <li>Human error</li>
+              <li>Instrument error</li>
+              <li>Natural variation in data</li>
+              <li>Unusual events</li>
+            </ul>
+          </div>
+          <div class="card card-purple fragment fade-up">
+            <h3 style="color:#c4b5fd; text-decoration:underline;">Formulas</h3>
+            <ul class="clean-list">
+              <li>Interquartile Range (IQR): IQR = Q3 - Q1</li>
+              <li>Lower Outlier Bound: &lt; Q1 - 1.5 x IQR</li>
+              <li>Higher Outlier Bound: &gt; Q3 + 1.5 x IQR</li>
+            </ul>
+          </div>
+        </div>
+        <aside class="notes">Define outliers, their causes, their skewing effects on models, and the IQR rule (Q1 - 1.5*IQR and Q3 + 1.5*IQR).</aside>
+      </section>
+
+      <!-- SLIDE 13: How to Handle Outliers (auto-animate target) -->
+      <section data-auto-animate data-transition="slide" data-background-transition="fade">
+        <div data-id="outlier-badge" class="section-tag">Data Cleaning • Outliers</div>
+        <h2 data-id="outlier-title" style="text-decoration:underline; margin-bottom:28px;">HOW TO HANDLE OUTLIERS IN THE DATASET</h2>
+        <div class="grid-2" style="gap:24px; max-width:960px; margin:0 auto;">
+          <div class="card card-purple fragment fade-up" style="text-align:center;">
+            <h3 style="color:#fff; text-decoration:underline; margin-bottom:10px;">REMOVE OUTLIERS</h3>
+            <p style="font-size:0.76em; color:#c4b5fd;">USE WHEN OUTLIERS ARE CLEARLY INVALID AND SKEWING THE DATA</p>
+          </div>
+          <div class="card card-purple fragment fade-up" style="text-align:center;">
+            <h3 style="color:#fff; text-decoration:underline; margin-bottom:10px;">TRANSFORM DATA</h3>
+            <p style="font-size:0.76em; color:#c4b5fd;">USE FOR SKEWED DATA TO NORMALISE DISTRIBUTION.</p>
+          </div>
+        </div>
+        <div class="card card-purple fragment fade-up" style="text-align:center; max-width:480px; margin:24px auto 0 auto;">
+          <h3 style="color:#fff; text-decoration:underline; margin-bottom:10px;">MODEL-BASED DETECTION</h3>
+          <p style="font-size:0.76em; color:#c4b5fd;">USE ADVANCED METHODS TO IDENTIFY OUTLIERS VIA MACHINE LEARNING</p>
+        </div>
+        <aside class="notes">Three practical approaches for handling outliers: removing invalid outliers, transforming skewed distributions, and model-based detection.</aside>
+      </section>
+
+      <!-- SLIDE 14: Scaling and Normalization -->
+      <section data-transition="convex" data-background-transition="fade">
+        <div class="circuit-title">
+          <span class="circuit-line"></span>
+          <h2 style="margin:0;">SCALING AND <span class="accent">NORMALIZATION</span></h2>
+          <span class="circuit-line right"></span>
+        </div>
+        <div style="text-align:left; max-width:1050px; margin:0 auto;">
+          <ul class="clean-list" style="margin-bottom:18px;">
+            <li class="fragment fade-up">ML models are sensitive to the range of feature values.</li>
+            <li class="fragment fade-up">Example: Feature 1: Age (0–100) &nbsp;|&nbsp; Feature 2: Income (0–1,000,000)</li>
+            <li class="fragment fade-up">Without scaling: Large-range features dominate learning, and the model may perform poorly.</li>
+            <li class="fragment fade-up"><strong class="accent">Scaling:</strong> Adjust values to a fixed range, usually 0–1.</li>
+            <li class="fragment fade-up"><strong class="accent">Normalization:</strong> Adjust values to have zero mean and unit variance.</li>
+          </ul>
+        </div>
+        <div class="svg-panel fragment fade-up" style="max-width:740px; margin:8px auto 0 auto; padding:16px 24px;">
+          <div style="font-weight:700; font-size:0.9em; margin-bottom:10px;">Feature scaling</div>
+          <div style="display:flex; justify-content:space-around; align-items:flex-start; gap:24px;">
+            <div style="text-align:center;">
+              <div style="color:var(--cyan); font-weight:700; font-size:0.75em; margin-bottom:8px;">↙ Normalization</div>
+              <div class="math-box" style="font-size:0.75em; padding:10px 14px;">
+                X<sub>new</sub> =
+                <span class="frac"><span class="num">X − X<sub>min</sub></span><span class="den">X<sub>max</sub> − X<sub>min</sub></span></span>
+              </div>
+            </div>
+            <div style="text-align:center;">
+              <div style="color:var(--cyan); font-weight:700; font-size:0.75em; margin-bottom:8px;">↘ Standardization</div>
+              <div class="math-box" style="font-size:0.75em; padding:10px 14px;">
+                X' =
+                <span class="frac"><span class="num">X − Mean</span><span class="den">Standard deviation</span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <aside class="notes">Explain why features on different scales (Age 0-100 vs Income 0-1,000,000) hurt gradient-based models, and contrast Min-Max Normalization with Z-score Standardization.</aside>
+      </section>
+
+      <!-- SLIDE 15: Encoding -->
+      <section data-transition="slide" data-background-transition="fade">
+        <div class="circuit-title">
+          <span class="circuit-line"></span>
+          <h2 class="accent" style="margin:0;">ENCODING</h2>
+          <span class="circuit-line right"></span>
+        </div>
+        <ul class="clean-list" style="max-width:1020px; margin:8px auto 26px auto;">
+          <li class="fragment fade-up">Machine Learning models can only understand numbers. Text or categorical features (like Red, Blue, Green) cannot be fed directly into a model.</li>
+          <li class="fragment fade-up">Encoding converts categories into numbers so models can process them.</li>
+        </ul>
+        <div class="grid-2" style="max-width:980px; margin:0 auto; gap:36px;">
+          <div class="card fragment fade-up" style="text-align:center;">
+            <h3 style="margin-bottom:12px;">Label Encoding</h3>
+            <table class="ml-table" style="font-size:0.72em;">
+              <thead><tr><th>Food Name</th><th>Categorical #</th></tr></thead>
+              <tbody>
+                <tr><td>Apple</td><td>1</td></tr>
+                <tr><td>Chicken</td><td>2</td></tr>
+                <tr><td>Broccoli</td><td>3</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="card fragment fade-up" style="text-align:center;">
+            <h3 style="margin-bottom:12px;">One Hot Encoding</h3>
+            <table class="ml-table" style="font-size:0.72em;">
+              <thead><tr><th>Apple</th><th>Chicken</th><th>Broccoli</th></tr></thead>
+              <tbody>
+                <tr><td>1</td><td>0</td><td>0</td></tr>
+                <tr><td>0</td><td>1</td><td>0</td></tr>
+                <tr><td>0</td><td>0</td><td>1</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <aside class="notes">Show how categorical text is converted into numbers using Label Encoding (ordinal integers) vs. One-Hot Encoding (binary indicator columns).</aside>
+      </section>
+
+      <!-- SLIDE 16: Overfitting and Underfitting (auto-animate start) -->
+      <section data-auto-animate data-transition="convex" data-background-transition="fade">
+        <div data-id="model-fit-badge" class="section-tag">Model Generalization</div>
+        <div class="circuit-title">
+          <span class="circuit-line"></span>
+          <h2 data-id="model-fit-title" style="margin:0;">OVERFITTING AND <span class="accent">UNDERFITTING</span></h2>
+          <span class="circuit-line right"></span>
+        </div>
+        <div class="grid-3" style="margin-top:26px;">
+          <!-- Underfitting SVG -->
+          <div class="svg-panel fragment fade-up">
+            <svg viewBox="0 0 280 210" width="100%" height="210" aria-label="Underfitting">
+              <line x1="30" y1="180" x2="260" y2="180" stroke="#e2e8f0" stroke-width="2.5"/>
+              <line x1="30" y1="180" x2="30" y2="20" stroke="#e2e8f0" stroke-width="2.5"/>
+              <text x="15" y="25" fill="#e2e8f0" font-size="14">Y</text>
+              <text x="255" y="196" fill="#e2e8f0" font-size="14">X</text>
+              <g fill="#f59e0b">
+                <rect x="44" y="88" width="10" height="10" rx="2"/><rect x="55" y="128" width="10" height="10" rx="2"/>
+                <rect x="75" y="108" width="10" height="10" rx="2"/><rect x="92" y="150" width="10" height="10" rx="2"/>
+                <rect x="115" y="128" width="10" height="10" rx="2"/><rect x="138" y="142" width="10" height="10" rx="2"/>
+                <rect x="162" y="108" width="10" height="10" rx="2"/><rect x="184" y="114" width="10" height="10" rx="2"/>
+                <rect x="206" y="72" width="10" height="10" rx="2"/><rect x="228" y="96" width="10" height="10" rx="2"/>
+              </g>
+              <line x1="36" y1="138" x2="248" y2="96" stroke="#00d4ff" stroke-width="4"/>
+            </svg>
+            <h3 style="margin:6px 0 0 0;">Underfitting</h3>
+          </div>
+          <!-- Balanced SVG -->
+          <div class="svg-panel fragment fade-up">
+            <svg viewBox="0 0 280 210" width="100%" height="210" aria-label="Balanced Fit">
+              <line x1="30" y1="180" x2="260" y2="180" stroke="#e2e8f0" stroke-width="2.5"/>
+              <line x1="30" y1="180" x2="30" y2="20" stroke="#e2e8f0" stroke-width="2.5"/>
+              <text x="15" y="25" fill="#e2e8f0" font-size="14">Y</text>
+              <text x="255" y="196" fill="#e2e8f0" font-size="14">X</text>
+              <g fill="#f59e0b">
+                <rect x="44" y="88" width="10" height="10" rx="2"/><rect x="55" y="128" width="10" height="10" rx="2"/>
+                <rect x="75" y="108" width="10" height="10" rx="2"/><rect x="92" y="150" width="10" height="10" rx="2"/>
+                <rect x="115" y="128" width="10" height="10" rx="2"/><rect x="138" y="142" width="10" height="10" rx="2"/>
+                <rect x="162" y="108" width="10" height="10" rx="2"/><rect x="184" y="114" width="10" height="10" rx="2"/>
+                <rect x="206" y="72" width="10" height="10" rx="2"/><rect x="228" y="96" width="10" height="10" rx="2"/>
+              </g>
+              <path d="M36 104 Q120 186 248 82" fill="none" stroke="#10b981" stroke-width="4"/>
+            </svg>
+            <h3 style="margin:6px 0 0 0; color:#10b981;">Balanced</h3>
+          </div>
+          <!-- Overfitting SVG -->
+          <div class="svg-panel fragment fade-up">
+            <svg viewBox="0 0 280 210" width="100%" height="210" aria-label="Overfitting">
+              <line x1="30" y1="180" x2="260" y2="180" stroke="#e2e8f0" stroke-width="2.5"/>
+              <line x1="30" y1="180" x2="30" y2="20" stroke="#e2e8f0" stroke-width="2.5"/>
+              <text x="15" y="25" fill="#e2e8f0" font-size="14">Y</text>
+              <text x="255" y="196" fill="#e2e8f0" font-size="14">X</text>
+              <g fill="#f59e0b">
+                <rect x="44" y="88" width="10" height="10" rx="2"/><rect x="55" y="128" width="10" height="10" rx="2"/>
+                <rect x="75" y="108" width="10" height="10" rx="2"/><rect x="92" y="150" width="10" height="10" rx="2"/>
+                <rect x="115" y="128" width="10" height="10" rx="2"/><rect x="138" y="142" width="10" height="10" rx="2"/>
+                <rect x="162" y="108" width="10" height="10" rx="2"/><rect x="184" y="114" width="10" height="10" rx="2"/>
+                <rect x="206" y="72" width="10" height="10" rx="2"/><rect x="228" y="96" width="10" height="10" rx="2"/>
+              </g>
+              <path d="M40 96 C48 145, 54 145, 62 128 C70 105, 76 105, 84 114 C92 155, 98 158, 108 134 C118 118, 128 128, 144 144 C156 150, 162 108, 174 114 C184 126, 194 126, 210 78 C220 64, 228 96, 238 100" fill="none" stroke="#ef4444" stroke-width="3.5"/>
+            </svg>
+            <h3 style="margin:6px 0 0 0; color:#ef4444;">Overfitting</h3>
+          </div>
+        </div>
+        <aside class="notes">Visualize Underfitting (too simple, misses curve), Balanced (captures true trend), and Overfitting (memorizes noise in training points).</aside>
+      </section>
+
+      <!-- SLIDE 17: Bias Variance Tradeoff (auto-animate target) -->
+      <section data-auto-animate data-transition="convex" data-background-transition="fade">
+        <div data-id="model-fit-badge" class="section-tag">Model Generalization</div>
+        <div class="circuit-title">
+          <span class="circuit-line"></span>
+          <h2 data-id="model-fit-title" style="margin:0;">BIAS VARIANCE <span class="accent">TRADEOFF</span></h2>
+          <span class="circuit-line right"></span>
+        </div>
+        <div style="max-width:1020px; margin:16px auto 0 auto;">
+          <p class="fragment fade-up" style="font-size:0.84em; margin-bottom:14px;">
+            <strong class="accent">Bias:</strong> Error caused by overly simple assumptions in the model, which may lead to underfitting.
+          </p>
+          <p class="fragment fade-up" style="font-size:0.84em; margin-bottom:20px;">
+            <strong class="accent">Variance:</strong> Error caused by the model being too sensitive to training data, which may lead to overfitting.
+          </p>
+          <p class="fragment fade-up accent" style="font-size:0.9em; font-weight:700; margin-bottom:20px;">
+            The aim is to balance both so the model performs well on new data.
+          </p>
+          <div class="pill-banner fragment fade-up" style="width:100%; box-sizing:border-box; text-align:left;">
+            <ul class="clean-list" style="margin:0;">
+              <li>Simple models usually have high bias and low variance, which may cause underfitting.</li>
+              <li>Complex models usually have low bias but high variance, which may cause overfitting.</li>
+              <li style="margin-bottom:0;">Balanced model achieves an optimal point where both bias and variance are reasonably low.</li>
+            </ul>
+          </div>
+        </div>
+        <aside class="notes">Connect underfitting/overfitting to Bias and Variance, emphasizing the sweet spot where both are reasonably low.</aside>
+      </section>
+
+      <!-- SLIDE 18: Supervised Learning Algorithms -->
+      <section data-transition="slide" data-background-transition="fade">
+        <h2 style="text-decoration:underline; margin-bottom:18px;">Supervised Learning Algorithms</h2>
+        <div class="grid-2" style="gap:28px; align-items:start;">
+          <!-- Regression -->
+          <div class="card fragment fade-up">
+            <h3 style="text-align:center; text-decoration:underline; color:#fff; margin-bottom:10px;">Regression</h3>
+            <div class="svg-panel" style="margin-bottom:12px;">
+              <svg viewBox="0 0 320 185" width="100%" height="165" aria-label="Regression Chart">
+                <line x1="48" y1="155" x2="295" y2="155" stroke="#94a3b8" stroke-width="2"/>
+                <line x1="48" y1="155" x2="48" y2="18" stroke="#94a3b8" stroke-width="2"/>
+                <path d="M70 135 Q165 65 280 50" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
+                <line x1="70" y1="145" x2="275" y2="30" stroke="#00d4ff" stroke-width="2"/>
+                <line x1="125" y1="155" x2="125" y2="95" stroke="#f59e0b" stroke-width="2"/>
+                <line x1="48" y1="95" x2="125" y2="95" stroke="#10b981" stroke-width="2"/>
+                <g fill="#ef4444">
+                  <circle cx="88" cy="130" r="4"/><circle cx="110" cy="118" r="4"/><circle cx="145" cy="88" r="4"/>
+                  <circle cx="172" cy="72" r="4"/><circle cx="205" cy="60" r="4"/><circle cx="242" cy="54" r="4"/>
+                </g>
+                <circle cx="125" cy="95" r="5" fill="#10b981"/>
+                <text x="155" y="175" fill="#94a3b8" font-size="11" text-anchor="middle">Input Feature (Independent Variable)</text>
+              </svg>
+            </div>
+            <ul class="clean-list" style="font-size:0.88em;">
+              <li>1. Predict Continuos Numerical Value.</li>
+              <li>2. Output can take infinitely many Real Values..</li>
+              <li>3. Example- Predicting future price of a Stock</li>
+            </ul>
+          </div>
+          <!-- Classification -->
+          <div class="card fragment fade-up">
+            <h3 style="text-align:center; text-decoration:underline; color:#fff; margin-bottom:10px;">Classification</h3>
+            <div class="svg-panel" style="margin-bottom:12px;">
+              <svg viewBox="0 0 320 185" width="100%" height="165" aria-label="Classification Chart">
+                <line x1="48" y1="155" x2="295" y2="155" stroke="#94a3b8" stroke-width="2"/>
+                <line x1="48" y1="155" x2="48" y2="18" stroke="#94a3b8" stroke-width="2"/>
+                <path d="M62 115 Q175 102 278 58" fill="none" stroke="#00d4ff" stroke-width="2.5"/>
+                <g fill="none" stroke="#ef4444" stroke-width="2.2">
+                  <circle cx="88" cy="48" r="6"/><circle cx="125" cy="42" r="6"/><circle cx="162" cy="50" r="6"/>
+                  <circle cx="110" cy="76" r="6"/><circle cx="148" cy="72" r="6"/><circle cx="195" cy="44" r="6"/>
+                </g>
+                <g fill="none" stroke="#a78bfa" stroke-width="2.2">
+                  <polygon points="88,125 81,139 95,139"/><polygon points="128,128 121,142 135,142"/>
+                  <polygon points="168,116 161,130 175,130"/><polygon points="212,102 205,116 219,116"/>
+                  <polygon points="248,96 241,110 255,110"/>
+                </g>
+                <text x="242" y="42" fill="#ef4444" font-size="11">Class 1</text>
+                <text x="242" y="132" fill="#a78bfa" font-size="11">Class 2</text>
+                <text x="170" y="175" fill="#94a3b8" font-size="11" text-anchor="middle">Output = Predicted category or class</text>
+              </svg>
+            </div>
+            <ul class="clean-list" style="font-size:0.86em;">
+              <li>1. Predicting Output from a discrete finite set of Categories/ Classes.</li>
+              <li>2. These Output are qualitative like deciding given email is spam or not or at any time stock price will go up or down.</li>
+              <li>3. There can many categroies. When there are only 2 categories, we call this binary classification in which output is yes or no.</li>
+            </ul>
+          </div>
+        </div>
+        <aside class="notes">Contrast Regression (continuous numerical values) with Classification (discrete categories/classes, including binary classification).</aside>
+      </section>
+
+      <!-- SLIDE 19: Linear Regression Intro (auto-animate 1) -->
+      <section data-auto-animate data-transition="convex" data-background-transition="fade">
+        <div data-id="lr-badge" class="section-tag">Supervised Learning • Regression</div>
+        <div class="circuit-title">
+          <span class="circuit-line"></span>
+          <h2 data-id="lr-title" style="text-decoration:underline; margin:0;">Linear Regression</h2>
+          <span class="circuit-line right"></span>
+        </div>
+        <div class="grid-2" style="margin-top:16px; align-items:center;">
+          <!-- House Price vs Area SVG -->
+          <div class="svg-panel fragment fade-up">
+            <div style="font-size:0.65em; font-weight:700; margin-bottom:6px;">Linear Regression: House Price vs. Area</div>
+            <svg viewBox="0 0 360 250" width="100%" height="240" aria-label="House Price vs Area Scatter Plot">
+              <g stroke="rgba(148,163,184,0.16)" stroke-width="1">
+                <line x1="45" y1="40" x2="340" y2="40"/><line x1="45" y1="90" x2="340" y2="90"/>
+                <line x1="45" y1="140" x2="340" y2="140"/><line x1="45" y1="190" x2="340" y2="190"/>
+                <line x1="100" y1="20" x2="100" y2="215"/><line x1="175" y1="20" x2="175" y2="215"/>
+                <line x1="250" y1="20" x2="250" y2="215"/><line x1="325" y1="20" x2="325" y2="215"/>
+              </g>
+              <line x1="45" y1="215" x2="340" y2="215" stroke="#cbd5e1" stroke-width="2"/>
+              <line x1="45" y1="215" x2="45" y2="20" stroke="#cbd5e1" stroke-width="2"/>
+              <line x1="56" y1="198" x2="330" y2="36" stroke="#ef4444" stroke-width="3"/>
+              <g fill="#60a5fa" opacity="0.85">
+                <circle cx="66" cy="195" r="4"/><circle cx="82" cy="180" r="4"/><circle cx="96" cy="176" r="4"/>
+                <circle cx="118" cy="162" r="4"/><circle cx="136" cy="144" r="4"/><circle cx="155" cy="142" r="4"/>
+                <circle cx="176" cy="126" r="4"/><circle cx="195" cy="112" r="4"/><circle cx="215" cy="108" r="4"/>
+                <circle cx="238" cy="88" r="4"/><circle cx="256" cy="82" r="4"/><circle cx="278" cy="64" r="4"/>
+                <circle cx="302" cy="54" r="4"/><circle cx="322" cy="40" r="4"/>
+              </g>
+              <text x="195" y="238" fill="#cbd5e1" font-size="11" text-anchor="middle">Area (sq ft)</text>
+            </svg>
+          </div>
+          <!-- Right Problem & Table -->
+          <div>
+            <p class="fragment fade-up" style="font-size:0.78em; margin-bottom:10px;">Can we predict a house's price from its living area?</p>
+            <p class="fragment fade-up" style="font-size:0.74em; color:var(--cyan); margin-bottom:14px;">
+              Input: Living area &nbsp;•&nbsp; Output: House price<br>
+              <span style="color:#e2e8f0;">Goal: Learn a relationship from existing examples.</span>
+            </p>
+            <table class="ml-table fragment fade-up" style="max-width:420px; margin:0 auto; font-size:0.68em;">
+              <thead>
+                <tr><th>Living area (feet²)</th><th>Price (1000$s)</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>2104</td><td>400</td></tr>
+                <tr><td>1600</td><td>330</td></tr>
+                <tr><td>2400</td><td>369</td></tr>
+                <tr><td>1416</td><td>232</td></tr>
+                <tr><td>3000</td><td>540</td></tr>
+                <tr><td>⋮</td><td>⋮</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <aside class="notes">Introduce Linear Regression using the classic house price vs. living area dataset.</aside>
+      </section>
+
+      <!-- SLIDE 20: How Does Linear Regression Work? (auto-animate 2) -->
+      <section data-auto-animate data-transition="slide" data-background-transition="fade">
+        <div data-id="lr-badge" class="section-tag">Supervised Learning • Regression</div>
+        <div class="circuit-title">
+          <span class="circuit-line"></span>
+          <h2 data-id="lr-title" style="text-decoration:underline; margin:0;">Linear Regression</h2>
+          <span class="circuit-line right"></span>
+        </div>
+        <div class="grid-2-asym" style="margin-top:12px; align-items:center;">
+          <!-- Left Diagrams & Equations -->
+          <div style="display:flex; flex-direction:column; gap:14px; align-items:center;">
+            <div class="svg-panel fragment fade-up" style="width:320px;">
+              <svg viewBox="0 0 260 155" width="100%" height="145" aria-label="Training Flow">
+                <rect x="75" y="6" width="110" height="32" rx="6" fill="none" stroke="#00d4ff" stroke-width="1.8"/>
+                <text x="130" y="26" fill="#f8fafc" font-size="11" text-anchor="middle">Training set</text>
+                <line x1="130" y1="38" x2="130" y2="56" stroke="#94a3b8" stroke-width="1.8"/>
+                <rect x="70" y="56" width="120" height="34" rx="6" fill="none" stroke="#00d4ff" stroke-width="1.8"/>
+                <text x="130" y="77" fill="#f8fafc" font-size="11" text-anchor="middle">Learning algorithm</text>
+                <line x1="130" y1="90" x2="130" y2="112" stroke="#94a3b8" stroke-width="1.8"/>
+                <rect x="112" y="112" width="36" height="26" rx="4" fill="rgba(0,212,255,0.2)" stroke="#00d4ff" stroke-width="1.8"/>
+                <text x="130" y="129" fill="#fff" font-size="13" font-weight="700" text-anchor="middle">h</text>
+                <line x1="56" y1="125" x2="112" y2="125" stroke="#94a3b8" stroke-width="1.8"/>
+                <line x1="148" y1="125" x2="195" y2="125" stroke="#94a3b8" stroke-width="1.8"/>
+                <text x="30" y="129" fill="#cbd5e1" font-size="11" text-anchor="middle">x (area)</text>
+                <text x="226" y="129" fill="#10b981" font-size="11" text-anchor="middle">predicted y</text>
+              </svg>
+            </div>
+            <div data-id="lr-formula" class="math-box fragment fade-up">
+              h<sub>θ</sub>(x) = θ<sub>0</sub> + θ<sub>1</sub>x
+            </div>
+            <div class="math-box fragment fade-up" style="font-size:0.82em;">
+              h(x) = Σ<sub>i=0</sub><sup>n</sup> θ<sub>i</sub>x<sub>i</sub> = θ<sup>T</sup>x
+            </div>
+          </div>
+          <!-- Right Steps -->
+          <div class="card" style="font-size:0.82em; line-height:1.45;">
+            <h3 style="text-align:center; margin-bottom:10px;">How Does Linear Regression Work?</h3>
+            <p class="fragment fade-up"><strong class="accent">1. Model Representation</strong><br>We represent the relationship between input and output using a linear equation: <code>hθ(x) = θ₀ + θ₁x</code></p>
+            <p class="fragment fade-up"><strong class="accent">2. Understanding the Parameters</strong><br>θ₀ = Intercept (constant term)<br>θ₁ = Slope (change in predicted price per unit increase in area).</p>
+            <p class="fragment fade-up"><strong class="accent">3. Learning from Data</strong><br>The algorithm learns the best values of θ₀ and θ₁ from the training examples.</p>
+            <p class="fragment fade-up" style="margin-bottom:0;"><strong class="accent">4. Making Predictions</strong><br>Once the parameters are learned, we provide a house's living area x to estimate its price ŷ.</p>
+          </div>
+        </div>
+        <aside class="notes">Break down how Linear Regression works: hypothesis function h_theta(x), intercept theta_0, slope theta_1, learning parameters from data, and predicting y-hat.</aside>
+      </section>
+
+      <!-- SLIDE 21: Cost Function (auto-animate 3) -->
+      <section data-auto-animate data-transition="convex" data-background-transition="fade">
+        <div data-id="lr-badge" class="section-tag">Supervised Learning • Regression</div>
+        <div class="circuit-title">
+          <span class="circuit-line"></span>
+          <h2 style="text-decoration:underline; margin:0;">Cost Function</h2>
+          <span class="circuit-line right"></span>
+        </div>
+        <div class="grid-2" style="margin-top:20px; align-items:center;">
+          <!-- Residual Error Plot SVG -->
+          <div class="svg-panel fragment fade-up">
+            <div style="font-size:0.68em; font-weight:700; margin-bottom:6px;">Linear Regression Formula</div>
+            <svg viewBox="0 0 320 220" width="100%" height="220" aria-label="Minimize Residual Errors">
+              <line x1="40" y1="190" x2="295" y2="190" stroke="#60a5fa" stroke-width="2.5"/>
+              <line x1="40" y1="190" x2="40" y2="20" stroke="#ef4444" stroke-width="2.5"/>
+              <line x1="40" y1="168" x2="265" y2="42" stroke="#f472b6" stroke-dasharray="5 4" stroke-width="2.5"/>
+              <text x="155" y="54" fill="#a78bfa" font-size="14" font-weight="700">y = mx + c</text>
+              <text x="195" y="138" fill="#cbd5e1" font-size="11">Minimize Errors</text>
+              <g stroke="#94a3b8" stroke-dasharray="2 2" stroke-width="1.5">
+                <line x1="78" y1="115" x2="78" y2="147"/><line x1="125" y1="100" x2="125" y2="120"/>
+                <line x1="168" y1="68" x2="168" y2="96"/><line x1="215" y1="108" x2="215" y2="70"/>
+              </g>
+              <g fill="#040914" stroke="#e2e8f0" stroke-width="2">
+                <circle cx="78" cy="115" r="4"/><circle cx="125" cy="100" r="4"/><circle cx="168" cy="68" r="4"/><circle cx="215" cy="108" r="4"/>
+              </g>
+            </svg>
+          </div>
+          <!-- Cost Formulas -->
+          <div style="display:flex; flex-direction:column; gap:18px; align-items:center;">
+            <div data-id="lr-formula" class="math-box fragment fade-up">
+              e<sup>(i)</sup> = h<sub>θ</sub>(x<sup>(i)</sup>) − y<sup>(i)</sup>
+            </div>
+            <div class="math-box fragment fade-up">
+              J(θ) = <span class="frac"><span class="num">1</span><span class="den">2m</span></span> Σ<sub>i=1</sub><sup>m</sup> (e<sup>(i)</sup>)<sup>2</sup>
+            </div>
+            <div class="fragment fade-up" style="display:flex; align-items:center; gap:16px; margin-top:8px;">
+              <span style="font-size:0.86em;">Our Objective is</span>
+              <div class="math-box" style="border-color:var(--emerald);">
+                min<sub>θ₀, θ₁</sub> J(θ₀, θ₁)
+              </div>
+            </div>
+          </div>
+        </div>
+        <aside class="notes">Introduce the residual error e^(i) and Mean Squared Error cost function J(theta), with the objective of minimizing J(theta_0, theta_1).</aside>
+      </section>
+
+      <!-- SLIDE 22: Gradient Descent (auto-animate 4) -->
+      <section data-auto-animate data-transition="slide" data-background-transition="fade">
+        <div data-id="lr-badge" class="section-tag">Optimization</div>
+        <div class="circuit-title">
+          <span class="circuit-line"></span>
+          <h2 style="text-decoration:underline; margin:0;">Gradient Descent</h2>
+          <span class="circuit-line right"></span>
+        </div>
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:20px; margin:34px auto; max-width:1050px;">
+          <div data-id="lr-formula" class="math-box fragment fade-up" style="padding:20px 28px;">
+            θ<sub>j</sub> ← θ<sub>j</sub> − α
+            <span class="frac"><span class="num">∂J</span><span class="den">∂θ<sub>j</sub></span></span>
+          </div>
+          <div class="fragment fade-up" style="font-size:0.84em; color:var(--cyan); font-weight:600;">
+            Once the parameters are learned :
+          </div>
+          <div class="math-box fragment fade-up" style="padding:20px 28px;">
+            ŷ = θ<sub>0</sub> + θ<sub>1</sub>x
+          </div>
+        </div>
+        <div class="card fragment fade-up" style="max-width:760px; margin:24px auto 0 auto;">
+          <ul class="clean-list" style="font-size:1.02em; margin:0;">
+            <li>Use the trained model on a new input.</li>
+            <li>Interpret the predicted value in the original units.</li>
+            <li style="margin-bottom:0;">Predictions are estimates, not guarantees.</li>
+          </ul>
+        </div>
+        <aside class="notes">Explain the Gradient Descent parameter update rule with learning rate alpha, and how learned parameters produce predictions y-hat on new inputs.</aside>
+      </section>
+
+      <!-- SLIDE 23: Logistic Regression (auto-animate 1) -->
+      <section data-auto-animate data-transition="convex" data-background-transition="fade">
+        <div class="circuit-title">
+          <span class="circuit-line"></span>
+          <h2 data-id="logreg-title" style="text-decoration:underline; margin:0;">Logistic Regression</h2>
+          <span class="circuit-line right"></span>
+        </div>
+        <div class="grid-2-asym" style="margin-top:16px; align-items:center;">
+          <!-- Sigmoid S-Curve SVG -->
+          <div class="svg-panel fragment fade-up">
+            <div style="font-size:0.72em; font-weight:700; margin-bottom:6px;">Logistic Regression</div>
+            <svg viewBox="0 0 320 240" width="100%" height="235" aria-label="Sigmoid S-Curve">
+              <line x1="48" y1="205" x2="290" y2="205" stroke="#f59e0b" stroke-width="3"/>
+              <line x1="48" y1="205" x2="48" y2="20" stroke="#f59e0b" stroke-width="3"/>
+              <line x1="48" y1="45" x2="285" y2="45" stroke="#38bdf8" stroke-width="2.5"/>
+              <text x="12" y="50" fill="#cbd5e1" font-size="12">y = 1</text>
+              <text x="12" y="205" fill="#cbd5e1" font-size="12">y = 0</text>
+              <text x="20" y="125" fill="#cbd5e1" font-size="13" font-weight="700">Y</text>
+              <text x="165" y="230" fill="#cbd5e1" font-size="13" font-weight="700">X</text>
+              <path d="M58 195 C140 195, 160 58, 260 58" fill="none" stroke="#60a5fa" stroke-width="5"/>
+              <text x="115" y="118" fill="#cbd5e1" font-size="11" text-anchor="middle">S-shaped</text>
+              <text x="115" y="132" fill="#cbd5e1" font-size="11" text-anchor="middle">curve</text>
+              <text x="225" y="124" fill="#cbd5e1" font-size="10.5" text-anchor="middle">Predicted Y lies</text>
+              <text x="225" y="138" fill="#cbd5e1" font-size="10.5" text-anchor="middle">between 0 and 1</text>
+            </svg>
+          </div>
+          <!-- Formulas & Bullets -->
+          <div style="display:flex; flex-direction:column; gap:16px; align-items:flex-start;">
+            <div data-id="sigmoid-eq" class="math-box fragment fade-up" style="font-size:0.78em;">
+              P(y = 1 | x) = <span class="accent">σ</span>(w<sup>T</sup>x + b) =
+              <span class="frac"><span class="num accent">1</span><span class="den">1 + e<sup>−(w<sup>T</sup>x+b)</sup></span></span>
+            </div>
+            <div class="math-box fragment fade-up" style="font-size:0.78em;">
+              <span class="accent">σ</span>(z) = <span class="frac"><span class="num accent">1</span><span class="den">1 + e<sup>−z</sup></span></span>
+            </div>
+            <ul class="clean-list" style="margin-top:8px;">
+              <li class="fragment fade-up"><strong class="accent">Classification:</strong> Predicts categorical outcomes such as spam/not spam or pass/fail.</li>
+              <li class="fragment fade-up"><strong class="accent">Sigmoid Function:</strong> Converts a linear output into a probability between 0 and 1.</li>
+              <li class="fragment fade-up"><strong class="accent">Decision Boundary:</strong> Classifies data using a threshold, typically 0.5.</li>
+            </ul>
+          </div>
+        </div>
+        <aside class="notes">Introduce Logistic Regression for classification, showing how the sigmoid function maps any real number z into a probability in (0, 1).</aside>
+      </section>
+
+      <!-- SLIDE 24: Logistic Regression Example (auto-animate 2) -->
+      <section data-auto-animate data-transition="slide" data-background-transition="fade">
+        <div class="circuit-title">
+          <span class="circuit-line"></span>
+          <h2 data-id="logreg-title" style="text-decoration:underline; margin:0;">Logistic Regression</h2>
+          <span class="circuit-line right"></span>
+        </div>
+        <div style="display:grid; grid-template-columns:0.85fr 1.35fr 0.9fr; gap:18px; align-items:center; margin-top:10px;">
+          <!-- Left Table -->
+          <div class="fragment fade-up">
+            <table class="ml-table" style="font-size:0.68em;">
+              <thead><tr><th>Hours Study</th><th>Pass (1) / Fail (0)</th></tr></thead>
+              <tbody>
+                <tr><td>29</td><td>0</td></tr>
+                <tr><td>15</td><td>0</td></tr>
+                <tr><td>33</td><td>1</td></tr>
+                <tr><td>28</td><td>1</td></tr>
+                <tr><td>39</td><td>1</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <!-- Middle Details -->
+          <div style="text-align:left; font-size:0.72em; line-height:1.42;">
+            <p class="fragment fade-up"><strong class="accent">Objective:</strong> Binary Classification<br>Predicts the probability of an outcome, such as Pass (1) or Fail (0).</p>
+            <p class="fragment fade-up" data-id="sigmoid-eq"><strong class="accent">1. Sigmoid Function</strong><br>P(y = 1) = 1 / (1 + e<sup>−z</sup>)<br>where z = w<sub>0</sub> + w<sub>1</sub>x</p>
+            <p class="fragment fade-up"><strong class="accent">2. Decision Rule</strong><br>• Probability ≥ 0.5 → Pass (1)<br>• Probability &lt; 0.5 → Fail (0)</p>
+            <p class="fragment fade-up"><strong class="accent">3. Input Feature:</strong> Hours Studied<br><strong class="accent">4. Output:</strong> Pass (1) / Fail (0)</p>
+          </div>
+          <!-- Right Meme -->
+          <div style="display:flex; justify-content:center;">
+            <img class="asset-frame fragment fade-up" src="./assets/slide24-meme.png" alt="Me After 5 Minutes of Studying Meme" style="max-width:100%; max-height:260px;" />
+          </div>
+        </div>
+        <div class="pill-banner fragment fade-up" style="margin-top:14px; font-size:0.72em;">
+          <strong class="accent">Key Idea:</strong> Logistic Regression uses the sigmoid function to convert predictions into probabilities between 0 and 1.
+        </div>
+        <aside class="notes">Walk through the Hours Studied vs. Pass/Fail binary classification example and the 0.5 probability decision threshold.</aside>
+      </section>
+
+      <!-- SLIDE 25: Thank You -->
+      <section data-transition="convex" data-background-transition="fade">
+        <div class="cyber-hero-frame" style="margin-top:110px; padding:54px 48px;">
+          <p class="fragment fade-up" style="font-family:'Orbitron',sans-serif; font-size:0.95em; letter-spacing:0.18em; color:#cbd5e1; margin-bottom:14px;">
+            SEE YOU NEXT TIME
+          </p>
+          <h1 class="fragment fade-up" style="font-size:2.8em; color:#ffffff; text-shadow:0 0 28px rgba(0,212,255,0.48);">
+            THANK YOU
+          </h1>
+        </div>
+        <aside class="notes">Thank everyone for attending the 2026 AI-ML Workshop! Open the floor for Q&amp;A.</aside>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- Pinned Reveal.js v5.2.1 Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/dist/reveal.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/plugin/notes/notes.js"></script>
+  <script>
+    Reveal.initialize({
+      width: 1280,
+      height: 720,
+      margin: 0.04,
+      minScale: 0.2,
+      maxScale: 2.0,
+      hash: true,
+      slideNumber: 'c/t',
+      transition: 'convex',
+      backgroundTransition: 'fade',
+      autoAnimateDuration: 0.7,
+      plugins: [ RevealNotes ]
+    });
+  </script>
+</body>
+</html>
