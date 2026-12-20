@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>Introduction to AI-ML | Workshop 2026</title>
 
   <!-- Pinned Reveal.js v5.2.1 CDN Assets -->
@@ -456,6 +456,87 @@
       border: 1px solid rgba(0, 212, 255, 0.25);
       border-radius: 6px;
       padding: 3px 8px;
+    }
+
+    /* Mobile-only Touch Controls & Responsive View (Desktop untouched) */
+    .mobile-controls-bar {
+      display: none;
+    }
+    @media (max-width: 900px), (hover: none) and (pointer: coarse) {
+      html, body {
+        height: 100dvh;
+      }
+      .hud-topbar {
+        top: 8px;
+        left: 12px;
+        right: 12px;
+        height: 30px;
+      }
+      .hud-brand img {
+        height: 26px;
+      }
+      .hud-nav-pill {
+        font-size: 9px;
+        padding: 3px 8px;
+      }
+      .hud-right {
+        display: none;
+      }
+      .reveal {
+        height: calc(100dvh - 56px) !important;
+      }
+      .reveal .controls,
+      .reveal .slide-number {
+        display: none !important;
+      }
+      .mobile-controls-bar {
+        position: fixed;
+        bottom: max(10px, env(safe-area-inset-bottom));
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 30;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 10px;
+        background: rgba(6, 17, 34, 0.9);
+        border: 1px solid rgba(0, 212, 255, 0.42);
+        border-radius: 999px;
+        box-shadow: 0 8px 26px rgba(0, 0, 0, 0.65);
+        backdrop-filter: blur(10px);
+      }
+      .mob-btn {
+        appearance: none;
+        border: 1px solid rgba(0, 212, 255, 0.35);
+        background: rgba(0, 212, 255, 0.14);
+        color: #f8fafc;
+        font-family: 'Inter', system-ui, sans-serif;
+        font-size: 13px;
+        font-weight: 600;
+        padding: 7px 13px;
+        border-radius: 999px;
+        cursor: pointer;
+        touch-action: manipulation;
+        white-space: nowrap;
+      }
+      .mob-btn:active {
+        background: rgba(0, 212, 255, 0.35);
+        transform: scale(0.96);
+      }
+      .mob-btn-primary {
+        background: var(--cyan);
+        color: #04111f;
+        border-color: var(--cyan);
+        font-weight: 700;
+      }
+      .mob-counter {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 12px;
+        color: var(--cyan);
+        padding: 0 4px;
+        min-width: 48px;
+        text-align: center;
+      }
     }
   </style>
 </head>
@@ -1432,16 +1513,27 @@
     </div>
   </div>
 
+  <!-- Mobile-only Touch Navigation & Fullscreen Bar -->
+  <div class="mobile-controls-bar" role="toolbar" aria-label="Mobile slide controls">
+    <button class="mob-btn" id="mob-prev" type="button" aria-label="Previous slide or animation">◀ Prev</button>
+    <span class="mob-counter" id="mob-counter">1 / 25</span>
+    <button class="mob-btn mob-btn-primary" id="mob-next" type="button" aria-label="Next animation or slide">Next ▶</button>
+    <button class="mob-btn" id="mob-fs" type="button" aria-label="Toggle fullscreen">⛶ Full</button>
+  </div>
+
   <!-- Pinned Reveal.js v5.2.1 Scripts -->
   <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/dist/reveal.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/plugin/notes/notes.js"></script>
   <script>
+    const isMobileViewport = window.matchMedia('(max-width: 900px), (hover: none) and (pointer: coarse)').matches;
     Reveal.initialize({
       width: 1280,
       height: 720,
-      margin: 0.04,
-      minScale: 0.2,
+      margin: isMobileViewport ? 0.015 : 0.04,
+      minScale: 0.15,
       maxScale: 2.0,
+      touch: true,
+      controls: true,
       hash: true,
       slideNumber: 'c/t',
       transition: 'convex',
@@ -1449,6 +1541,53 @@
       autoAnimateDuration: 0.7,
       plugins: [ RevealNotes ]
     });
+
+    (function initMobileControls() {
+      const prevBtn = document.getElementById('mob-prev');
+      const nextBtn = document.getElementById('mob-next');
+      const fsBtn = document.getElementById('mob-fs');
+      const counter = document.getElementById('mob-counter');
+
+      function updateCounter() {
+        const idx = Reveal.getIndices().h + 1;
+        const total = Reveal.getTotalSlides();
+        counter.textContent = idx + ' / ' + total;
+      }
+
+      Reveal.on('ready', updateCounter);
+      Reveal.on('slidechanged', updateCounter);
+
+      prevBtn.addEventListener('click', () => Reveal.prev());
+      nextBtn.addEventListener('click', () => Reveal.next());
+
+      fsBtn.addEventListener('click', async () => {
+        const docEl = document.documentElement;
+        const isFs = document.fullscreenElement || document.webkitFullscreenElement;
+        try {
+          if (!isFs) {
+            if (docEl.requestFullscreen) await docEl.requestFullscreen();
+            else if (docEl.webkitRequestFullscreen) docEl.webkitRequestFullscreen();
+            if (screen.orientation && screen.orientation.lock) {
+              screen.orientation.lock('landscape').catch(() => {});
+            }
+            fsBtn.textContent = '✕ Exit';
+          } else {
+            if (document.exitFullscreen) await document.exitFullscreen();
+            else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+            if (screen.orientation && screen.orientation.unlock) {
+              try { screen.orientation.unlock(); } catch (_) {}
+            }
+            fsBtn.textContent = '⛶ Full';
+          }
+        } catch (_) {}
+      });
+
+      document.addEventListener('fullscreenchange', () => {
+        const isFs = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+        fsBtn.textContent = isFs ? '✕ Exit' : '⛶ Full';
+        setTimeout(() => Reveal.layout(), 150);
+      });
+    })();
   </script>
 </body>
 </html>
