@@ -448,6 +448,28 @@
       padding: 12px;
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.38);
     }
+    .reveal .fragment.fade-up {
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    }
+    .scroll-hint {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 20px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(0, 212, 255, 0.32);
+      background: rgba(0, 212, 255, 0.08);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.55em;
+      color: var(--cyan);
+      letter-spacing: 0.08em;
+      animation: floatHint 2.2s ease-in-out infinite;
+    }
+    @keyframes floatHint {
+      0%, 100% { transform: translateY(0); opacity: 0.78; }
+      50% { transform: translateY(5px); opacity: 1; }
+    }
     .reveal .slide-number {
       font-family: 'JetBrains Mono', monospace;
       font-size: 13px;
@@ -486,7 +508,29 @@
         height: calc(100dvh - 56px) !important;
       }
       .reveal .controls,
-      .reveal .slide-number {
+      .reveal .fragment.fade-up {
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    }
+    .scroll-hint {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 20px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(0, 212, 255, 0.32);
+      background: rgba(0, 212, 255, 0.08);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.55em;
+      color: var(--cyan);
+      letter-spacing: 0.08em;
+      animation: floatHint 2.2s ease-in-out infinite;
+    }
+    @keyframes floatHint {
+      0%, 100% { transform: translateY(0); opacity: 0.78; }
+      50% { transform: translateY(5px); opacity: 1; }
+    }
+    .reveal .slide-number {
         display: none !important;
       }
       .mobile-controls-bar {
@@ -578,6 +622,7 @@
           <div class="presenter-item">AYUSH KUMAR<span>+91 7004637997</span></div>
           <div class="presenter-item">HARSH SINGH<span>+91 830372373`</span></div>
         </div>
+        <div class="scroll-hint">↓ SCROLL TO EXPLORE</div>
         <aside class="notes">Welcome everyone to the 2026 Introduction to AI-ML Workshop by COPS. Introduce speakers Aryan Kadam, Ayush Kumar, and Harsh Singh.</aside>
       </section>
 
@@ -1570,6 +1615,9 @@
   <script>
     const isMobileViewport = window.matchMedia('(max-width: 900px), (hover: none) and (pointer: coarse)').matches;
     Reveal.initialize({
+      view: 'scroll',
+      scrollProgress: true,
+      scrollSnap: 'proximity',
       width: 1280,
       height: 720,
       margin: isMobileViewport ? 0.015 : 0.04,
