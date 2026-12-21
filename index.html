@@ -32,12 +32,19 @@
       --border-glow: rgba(0, 212, 255, 0.32);
     }
 
-    html, body {
+    html {
       width: 100%;
       height: 100%;
       margin: 0;
-      background: radial-gradient(circle at 50% 35%, #0c2240 0%, #061020 55%, #030710 100%);
-      overflow: hidden;
+      background: radial-gradient(circle at 22% 18%, #10325c 0%, #081b36 48%, #040b18 100%) !important;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+    body, .reveal-viewport, .reveal-viewport.reveal-scroll, .reveal {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      background: transparent !important;
+      background-color: transparent !important;
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
     }
 
@@ -48,23 +55,24 @@
       pointer-events: none;
       z-index: 0;
       overflow: hidden;
+      background: radial-gradient(circle at 22% 18%, #10325c 0%, #081b36 48%, #040b18 100%);
     }
     .ai-bg-grid {
       position: absolute;
       inset: 0;
       background-image:
-        linear-gradient(rgba(0, 212, 255, 0.045) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(0, 212, 255, 0.045) 1px, transparent 1px);
+        linear-gradient(rgba(0, 212, 255, 0.075) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 212, 255, 0.075) 1px, transparent 1px);
       background-size: 48px 48px;
-      mask-image: radial-gradient(ellipse at center, black 35%, transparent 85%);
+      mask-image: radial-gradient(ellipse at center, black 45%, transparent 90%);
     }
     .ai-bg-glow {
       position: absolute;
-      width: 680px;
-      height: 680px;
+      width: 720px;
+      height: 720px;
       border-radius: 50%;
-      filter: blur(110px);
-      opacity: 0.22;
+      filter: blur(115px);
+      opacity: 0.34;
       animation: pulseGlow 9s ease-in-out infinite alternate;
     }
     .ai-bg-glow.one {
@@ -448,9 +456,25 @@
       padding: 12px;
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.38);
     }
-    .reveal .fragment.fade-up {
-      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    /* Seamless Auto-Cascade Animations on Scroll (no extra scroll stops) */
+    .reveal .scroll-page section,
+    .reveal .slides section {
+      transition: opacity 0.6s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) !important;
     }
+    .reveal .anim-item {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal section.present .anim-item {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal section.present .anim-item:nth-of-type(1) { transition-delay: 0.04s; }
+    .reveal section.present .anim-item:nth-of-type(2) { transition-delay: 0.12s; }
+    .reveal section.present .anim-item:nth-of-type(3) { transition-delay: 0.20s; }
+    .reveal section.present .anim-item:nth-of-type(4) { transition-delay: 0.28s; }
+    .reveal section.present .anim-item:nth-of-type(5) { transition-delay: 0.34s; }
     .scroll-hint {
       display: inline-flex;
       align-items: center;
@@ -508,9 +532,25 @@
         height: calc(100dvh - 56px) !important;
       }
       .reveal .controls,
-      .reveal .fragment.fade-up {
-      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1) !important;
+      /* Seamless Auto-Cascade Animations on Scroll (no extra scroll stops) */
+    .reveal .scroll-page section,
+    .reveal .slides section {
+      transition: opacity 0.6s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) !important;
     }
+    .reveal .anim-item {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal section.present .anim-item {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal section.present .anim-item:nth-of-type(1) { transition-delay: 0.04s; }
+    .reveal section.present .anim-item:nth-of-type(2) { transition-delay: 0.12s; }
+    .reveal section.present .anim-item:nth-of-type(3) { transition-delay: 0.20s; }
+    .reveal section.present .anim-item:nth-of-type(4) { transition-delay: 0.28s; }
+    .reveal section.present .anim-item:nth-of-type(5) { transition-delay: 0.34s; }
     .scroll-hint {
       display: inline-flex;
       align-items: center;
@@ -610,14 +650,14 @@
       <!-- SLIDE 1: Title -->
       <section data-transition="convex" data-background-transition="fade">
         <div class="cyber-hero-frame">
-          <p class="fragment fade-up" style="font-family:'Orbitron',sans-serif; font-size:0.95em; letter-spacing:0.18em; color:#cbd5e1; margin-bottom:10px;">
+          <p class="anim-item" style="font-family:'Orbitron',sans-serif; font-size:0.95em; letter-spacing:0.18em; color:#cbd5e1; margin-bottom:10px;">
             INTRODUCTION TO
           </p>
-          <h1 class="fragment fade-up" style="font-size:2.9em; color:#ffffff; text-shadow:0 0 24px rgba(0,212,255,0.45);">
+          <h1 class="anim-item" style="font-size:2.9em; color:#ffffff; text-shadow:0 0 24px rgba(0,212,255,0.45);">
             AI-ML
           </h1>
         </div>
-        <div class="presenters-bar fragment fade-up">
+        <div class="presenters-bar anim-item">
           <div class="presenter-item">ARYAN KADAM<span>+91 8767514656</span></div>
           <div class="presenter-item">AYUSH KUMAR<span>+91 7004637997</span></div>
           <div class="presenter-item">HARSH SINGH<span>+91 830372373`</span></div>
@@ -629,7 +669,7 @@
       <!-- SLIDE 2: Meme -->
       <section data-transition="slide" data-background-transition="fade">
         <div style="display:flex; justify-content:center; align-items:center; height:610px;">
-          <img class="asset-frame fragment fade-up" src="./assets/slide02-meme.png" alt="ML/AI vs DSA vs Mathematics Meme" style="max-height:595px; max-width:90%;" />
+          <img class="asset-frame anim-item" src="./assets/slide02-meme.png" alt="ML/AI vs DSA vs Mathematics Meme" style="max-height:595px; max-width:90%;" />
         </div>
         <aside class="notes">Icebreaker meme: Many newcomers jump straight into ML/AI while forgetting DSA and Mathematics—we will ground our intuition in the core math and data foundations today.</aside>
       </section>
@@ -637,7 +677,7 @@
       <!-- SLIDE 3: AI > ML > DL -->
       <section data-transition="convex" data-background-transition="fade">
         <div class="grid-2" style="height:590px;">
-          <div class="svg-panel fragment fade-up" style="display:flex; justify-content:center; align-items:center;">
+          <div class="svg-panel anim-item" style="display:flex; justify-content:center; align-items:center;">
             <svg viewBox="0 0 420 420" width="400" height="400" aria-label="Nested Venn Diagram of AI, ML, and Deep Learning">
               <defs>
                 <radialGradient id="aiRing" cx="50%" cy="40%" r="60%">
@@ -663,9 +703,9 @@
           </div>
           <div>
             <ul class="clean-list" style="font-size:1.05em;">
-              <li class="fragment fade-up"><strong class="accent">Artificial Intelligence (AI):</strong> Enables machines to perform tasks that typically require human intelligence.</li>
-              <li class="fragment fade-up"><strong class="accent">Machine Learning (ML):</strong> A subset of AI that allows machines to learn patterns from data and make predictions.</li>
-              <li class="fragment fade-up"><strong class="accent">Deep Learning (DL):</strong> A subset of ML that uses multi-layered neural networks to learn complex patterns.</li>
+              <li class="anim-item"><strong class="accent">Artificial Intelligence (AI):</strong> Enables machines to perform tasks that typically require human intelligence.</li>
+              <li class="anim-item"><strong class="accent">Machine Learning (ML):</strong> A subset of AI that allows machines to learn patterns from data and make predictions.</li>
+              <li class="anim-item"><strong class="accent">Deep Learning (DL):</strong> A subset of ML that uses multi-layered neural networks to learn complex patterns.</li>
             </ul>
           </div>
         </div>
@@ -680,17 +720,17 @@
           <span class="circuit-line right"></span>
         </div>
         <div class="grid-3" style="margin-top:26px;">
-          <div class="card fragment fade-up">
+          <div class="card anim-item">
             <div class="badge-letter">A</div>
             <h3>Artificial Intelligence (AI)</h3>
             <p style="font-size:0.74em; line-height:1.5; color:#cbd5e1;">Artificial Intelligence (AI) is the broad concept of creating machines that can perform tasks requiring human-like intelligence.</p>
           </div>
-          <div class="card fragment fade-up">
+          <div class="card anim-item">
             <div class="badge-letter">B</div>
             <h3>Machine Learning (ML)</h3>
             <p style="font-size:0.74em; line-height:1.5; color:#cbd5e1;">Machine Learning (ML) is a subset of AI where algorithms learn from data to make predictions or decisions without explicit programming.</p>
           </div>
-          <div class="card fragment fade-up">
+          <div class="card anim-item">
             <div class="badge-letter">C</div>
             <h3>Data Science (DS)</h3>
             <p style="font-size:0.74em; line-height:1.5; color:#cbd5e1;">Data Science (DS) is an interdisciplinary field that uses scientific methods, processes, and algorithms to extract knowledge and insights from data, often using ML and AI as tools.</p>
@@ -702,7 +742,7 @@
       <!-- SLIDE 5: Applications of AI/ML -->
       <section data-transition="convex" data-background-transition="fade">
         <div class="grid-2-asym" style="height:590px;">
-          <div class="card fragment fade-up" style="display:grid; grid-template-columns:1fr 1fr; gap:14px; align-items:center; justify-items:center; padding:18px;">
+          <div class="card anim-item" style="display:grid; grid-template-columns:1fr 1fr; gap:14px; align-items:center; justify-items:center; padding:18px;">
             <img class="asset-frame" src="./assets/slide05-robot.png" alt="Autonomous Delivery Robot" style="height:125px; width:100%; object-fit:cover;" />
             <!-- Candlestick Chart SVG -->
             <div class="svg-panel" style="width:100%; height:125px; display:flex; align-items:center; justify-content:center;">
@@ -736,7 +776,7 @@
           </div>
           <div style="text-align:left;">
             <h2 style="margin-bottom:14px;">APPLICATIONS OF <span class="accent">AI/ML</span></h2>
-            <ul class="clean-list fragment fade-up" style="columns:1; font-size:0.98em;">
+            <ul class="clean-list anim-item" style="columns:1; font-size:0.98em;">
               <li>Healthcare</li>
               <li>Finance</li>
               <li>Retail</li>
@@ -761,7 +801,7 @@
           <span class="circuit-line right"></span>
         </div>
         <div class="grid-3" style="margin-top:20px;">
-          <div class="card fragment fade-up">
+          <div class="card anim-item">
             <div style="display:flex; align-items:center; gap:12px; margin-bottom:12px;">
               <span class="badge-letter" style="margin:0;">A</span>
               <h3 style="margin:0; color:#fff;">SUPERVISED LEARNING</h3>
@@ -772,7 +812,7 @@
               <li>Commonly applied in tasks like classification (e.g., identifying spam emails) and regression (e.g., estimating housing prices).</li>
             </ul>
           </div>
-          <div class="card fragment fade-up">
+          <div class="card anim-item">
             <div style="display:flex; align-items:center; gap:12px; margin-bottom:12px;">
               <span class="badge-letter" style="margin:0;">B</span>
               <h3 style="margin:0; color:#fff;">UNSUPERVISED LEARNING</h3>
@@ -783,7 +823,7 @@
               <li>MODEL LEARNS TO IDENTIFY THESE PATTERNS</li>
             </ul>
           </div>
-          <div class="card fragment fade-up">
+          <div class="card anim-item">
             <div style="display:flex; align-items:center; gap:12px; margin-bottom:12px;">
               <span class="badge-letter" style="margin:0;">C</span>
               <h3 style="margin:0; color:#fff;">REINFORCEMENT LEARNING</h3>
@@ -801,7 +841,7 @@
       <!-- SLIDE 7: Types of ML Training Meme -->
       <section data-transition="convex" data-background-transition="fade">
         <div style="display:flex; justify-content:center; align-items:center; height:600px;">
-          <img class="asset-frame fragment fade-up" src="./assets/slide07-meme.png" alt="Types of Machine Learning Training Meme" style="max-height:580px; max-width:90%;" />
+          <img class="asset-frame anim-item" src="./assets/slide07-meme.png" alt="Types of Machine Learning Training Meme" style="max-height:580px; max-width:90%;" />
         </div>
         <aside class="notes">Quick meme recap of Supervised vs. Unsupervised vs. Reinforcement Learning.</aside>
       </section>
@@ -811,7 +851,7 @@
         <h2 class="accent" style="margin-bottom:26px;">ML Algorithms</h2>
         <div class="grid-3">
           <!-- Linear Regression SVG -->
-          <div class="svg-panel fragment fade-up">
+          <div class="svg-panel anim-item">
             <h3 style="margin-bottom:8px;">Linear Regression</h3>
             <svg viewBox="0 0 300 240" width="100%" height="230" aria-label="Linear Regression Plot">
               <line x1="35" y1="205" x2="275" y2="205" stroke="#94a3b8" stroke-width="2.5"/>
@@ -826,7 +866,7 @@
             </svg>
           </div>
           <!-- Logistic Regression SVG -->
-          <div class="svg-panel fragment fade-up">
+          <div class="svg-panel anim-item">
             <h3 style="margin-bottom:8px;">Logistic Regression</h3>
             <svg viewBox="0 0 300 240" width="100%" height="230" aria-label="Logistic Regression Sigmoid Plot">
               <line x1="45" y1="205" x2="280" y2="205" stroke="#94a3b8" stroke-width="2"/>
@@ -843,7 +883,7 @@
             </svg>
           </div>
           <!-- Decision Tree SVG -->
-          <div class="svg-panel fragment fade-up">
+          <div class="svg-panel anim-item">
             <h3 style="margin-bottom:8px;">Decision Tree</h3>
             <svg viewBox="0 0 300 240" width="100%" height="230" aria-label="Decision Tree Diagram">
               <g stroke="#64748b" stroke-width="1.8">
@@ -876,10 +916,10 @@
         <div class="grid-2" style="height:590px;">
           <div style="text-align:left;">
             <h2 style="margin-bottom:16px;">INSIDE A <span class="accent">MODEL</span></h2>
-            <div class="pill-banner fragment fade-up" style="width:100%; box-sizing:border-box; font-weight:600; margin-bottom:26px;">
+            <div class="pill-banner anim-item" style="width:100%; box-sizing:border-box; font-weight:600; margin-bottom:26px;">
               DATA (INPUTS)) * WEIGHTS (MATRICES) + BIAS = PREDICTIONS (OUTPUTS)
             </div>
-            <div class="fragment fade-up">
+            <div class="anim-item">
               <h3 style="font-size:1.05em; color:#fff; margin-bottom:10px;">WHAT IS DATA?</h3>
               <div class="pill-banner" style="width:100%; box-sizing:border-box;">
                 DATA IS A RAW INFORMATION - NUMBERS , TEXT , IMAGES , AUDIO ETC . THAT MACHINES CAN PROCESS TO FIND PATTERNS AND MAKE PREDICTIONS
@@ -887,7 +927,7 @@
             </div>
           </div>
           <div style="display:flex; justify-content:center; align-items:center;">
-            <img class="asset-frame fragment fade-up" src="./assets/slide09-neural-net.png" alt="Neural Network Weights and Layers" style="max-width:100%; max-height:430px;" />
+            <img class="asset-frame anim-item" src="./assets/slide09-neural-net.png" alt="Neural Network Weights and Layers" style="max-width:100%; max-height:430px;" />
           </div>
         </div>
         <aside class="notes">Inside a model, inputs are multiplied by learned weight matrices plus a bias term to produce predictions. Data is the raw information (numbers, text, images, audio) feeding that computation.</aside>
@@ -896,7 +936,7 @@
       <!-- SLIDE 10: The Data Pipeline -->
       <section data-transition="slide" data-background-transition="fade">
         <h2 style="margin-bottom:46px;">THE DATA <span class="accent">PIPELINE</span></h2>
-        <div class="fragment fade-up" style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:40px;">
+        <div class="anim-item" style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:40px;">
           <div class="card" style="flex:1; text-align:center; padding:22px 12px;">
             <svg viewBox="0 0 64 64" width="58" height="58"><circle cx="14" cy="16" r="5" fill="none" stroke="#00d4ff" stroke-width="2.5"/><circle cx="14" cy="32" r="5" fill="none" stroke="#00d4ff" stroke-width="2.5"/><circle cx="14" cy="48" r="5" fill="none" stroke="#00d4ff" stroke-width="2.5"/><path d="M20 16h8v32h-8M28 32h10" fill="none" stroke="#00d4ff" stroke-width="2.5"/><ellipse cx="48" cy="24" rx="10" ry="4" fill="none" stroke="#f8fafc" stroke-width="2.5"/><path d="M38 24v16c0 2.2 4.5 4 10 4s10-1.8 10-4V24" fill="none" stroke="#f8fafc" stroke-width="2.5"/></svg>
             <p style="font-size:0.74em; font-weight:600; margin:12px 0 0 0;">Data Input</p>
@@ -934,7 +974,7 @@
         </div>
         <div class="grid-2" style="gap:18px; margin-top:14px; align-items:start;">
           <!-- Left Dataset Table -->
-          <div class="fragment fade-up">
+          <div class="anim-item">
             <table class="ml-table">
               <thead>
                 <tr>
@@ -954,7 +994,7 @@
             </table>
           </div>
           <!-- Right Methods Comparison Table -->
-          <div class="fragment fade-up">
+          <div class="anim-item">
             <table class="ml-table" style="font-size:0.55em;">
               <thead>
                 <tr>
@@ -998,15 +1038,15 @@
       <section data-auto-animate data-transition="slide" data-background-transition="fade">
         <div data-id="outlier-badge" class="section-tag">Data Cleaning • Outliers</div>
         <div class="grid-2x2" style="margin-top:8px;">
-          <div class="card card-purple fragment fade-up">
+          <div class="card card-purple anim-item">
             <h3 data-id="outlier-title" style="color:#c4b5fd; text-decoration:underline;">WHAT IS AN OUTLIER?</h3>
             <p style="font-size:0.76em; line-height:1.48;">An outlier is a data point that differs significantly from other observations in a dataset.</p>
           </div>
-          <div class="card card-purple fragment fade-up">
+          <div class="card card-purple anim-item">
             <h3 style="color:#c4b5fd; text-decoration:underline;">Effects of Outliers</h3>
             <p style="font-size:0.76em; line-height:1.48;">Outliers can skew statistical analyses and lead to misleading results.</p>
           </div>
-          <div class="card card-purple fragment fade-up">
+          <div class="card card-purple anim-item">
             <h3 style="color:#c4b5fd; text-decoration:underline;">Why Do Outliers Occur?</h3>
             <ul class="clean-list">
               <li>Human error</li>
@@ -1015,7 +1055,7 @@
               <li>Unusual events</li>
             </ul>
           </div>
-          <div class="card card-purple fragment fade-up">
+          <div class="card card-purple anim-item">
             <h3 style="color:#c4b5fd; text-decoration:underline;">Formulas</h3>
             <ul class="clean-list">
               <li>Interquartile Range (IQR): IQR = Q3 - Q1</li>
@@ -1032,16 +1072,16 @@
         <div data-id="outlier-badge" class="section-tag">Data Cleaning • Outliers</div>
         <h2 data-id="outlier-title" style="text-decoration:underline; margin-bottom:28px;">HOW TO HANDLE OUTLIERS IN THE DATASET</h2>
         <div class="grid-2" style="gap:24px; max-width:960px; margin:0 auto;">
-          <div class="card card-purple fragment fade-up" style="text-align:center;">
+          <div class="card card-purple anim-item" style="text-align:center;">
             <h3 style="color:#fff; text-decoration:underline; margin-bottom:10px;">REMOVE OUTLIERS</h3>
             <p style="font-size:0.76em; color:#c4b5fd;">USE WHEN OUTLIERS ARE CLEARLY INVALID AND SKEWING THE DATA</p>
           </div>
-          <div class="card card-purple fragment fade-up" style="text-align:center;">
+          <div class="card card-purple anim-item" style="text-align:center;">
             <h3 style="color:#fff; text-decoration:underline; margin-bottom:10px;">TRANSFORM DATA</h3>
             <p style="font-size:0.76em; color:#c4b5fd;">USE FOR SKEWED DATA TO NORMALISE DISTRIBUTION.</p>
           </div>
         </div>
-        <div class="card card-purple fragment fade-up" style="text-align:center; max-width:480px; margin:24px auto 0 auto;">
+        <div class="card card-purple anim-item" style="text-align:center; max-width:480px; margin:24px auto 0 auto;">
           <h3 style="color:#fff; text-decoration:underline; margin-bottom:10px;">MODEL-BASED DETECTION</h3>
           <p style="font-size:0.76em; color:#c4b5fd;">USE ADVANCED METHODS TO IDENTIFY OUTLIERS VIA MACHINE LEARNING</p>
         </div>
@@ -1056,7 +1096,7 @@
           <span class="circuit-line right"></span>
         </div>
         <div style="text-align:left; max-width:1050px; margin:0 auto;">
-          <ul class="clean-list fragment fade-up" style="margin-bottom:18px;">
+          <ul class="clean-list anim-item" style="margin-bottom:18px;">
             <li>ML models are sensitive to the range of feature values.</li>
             <li>Example: Feature 1: Age (0–100) &nbsp;|&nbsp; Feature 2: Income (0–1,000,000)</li>
             <li>Without scaling: Large-range features dominate learning, and the model may perform poorly.</li>
@@ -1064,7 +1104,7 @@
             <li><strong class="accent">Normalization:</strong> Adjust values to have zero mean and unit variance.</li>
           </ul>
         </div>
-        <div class="svg-panel fragment fade-up" style="max-width:740px; margin:8px auto 0 auto; padding:16px 24px;">
+        <div class="svg-panel anim-item" style="max-width:740px; margin:8px auto 0 auto; padding:16px 24px;">
           <div style="font-weight:700; font-size:0.9em; margin-bottom:10px;">Feature scaling</div>
           <div style="display:flex; justify-content:space-around; align-items:flex-start; gap:24px;">
             <div style="text-align:center;">
@@ -1093,12 +1133,12 @@
           <h2 class="accent" style="margin:0;">ENCODING</h2>
           <span class="circuit-line right"></span>
         </div>
-        <ul class="clean-list fragment fade-up" style="max-width:1020px; margin:8px auto 26px auto;">
+        <ul class="clean-list anim-item" style="max-width:1020px; margin:8px auto 26px auto;">
           <li>Machine Learning models can only understand numbers. Text or categorical features (like Red, Blue, Green) cannot be fed directly into a model.</li>
           <li>Encoding converts categories into numbers so models can process them.</li>
         </ul>
         <div class="grid-2" style="max-width:980px; margin:0 auto; gap:36px;">
-          <div class="card fragment fade-up" style="text-align:center;">
+          <div class="card anim-item" style="text-align:center;">
             <h3 style="margin-bottom:12px;">Label Encoding</h3>
             <table class="ml-table" style="font-size:0.72em;">
               <thead><tr><th>Food Name</th><th>Categorical #</th></tr></thead>
@@ -1109,7 +1149,7 @@
               </tbody>
             </table>
           </div>
-          <div class="card fragment fade-up" style="text-align:center;">
+          <div class="card anim-item" style="text-align:center;">
             <h3 style="margin-bottom:12px;">One Hot Encoding</h3>
             <table class="ml-table" style="font-size:0.72em;">
               <thead><tr><th>Apple</th><th>Chicken</th><th>Broccoli</th></tr></thead>
@@ -1134,7 +1174,7 @@
         </div>
         <div class="grid-3" style="margin-top:26px;">
           <!-- Underfitting SVG -->
-          <div class="svg-panel fragment fade-up">
+          <div class="svg-panel anim-item">
             <svg viewBox="0 0 280 210" width="100%" height="210" aria-label="Underfitting">
               <line x1="30" y1="180" x2="260" y2="180" stroke="#e2e8f0" stroke-width="2.5"/>
               <line x1="30" y1="180" x2="30" y2="20" stroke="#e2e8f0" stroke-width="2.5"/>
@@ -1152,7 +1192,7 @@
             <h3 style="margin:6px 0 0 0;">Underfitting</h3>
           </div>
           <!-- Balanced SVG -->
-          <div class="svg-panel fragment fade-up">
+          <div class="svg-panel anim-item">
             <svg viewBox="0 0 280 210" width="100%" height="210" aria-label="Balanced Fit">
               <line x1="30" y1="180" x2="260" y2="180" stroke="#e2e8f0" stroke-width="2.5"/>
               <line x1="30" y1="180" x2="30" y2="20" stroke="#e2e8f0" stroke-width="2.5"/>
@@ -1170,7 +1210,7 @@
             <h3 style="margin:6px 0 0 0; color:#10b981;">Balanced</h3>
           </div>
           <!-- Overfitting SVG -->
-          <div class="svg-panel fragment fade-up">
+          <div class="svg-panel anim-item">
             <svg viewBox="0 0 280 210" width="100%" height="210" aria-label="Overfitting">
               <line x1="30" y1="180" x2="260" y2="180" stroke="#e2e8f0" stroke-width="2.5"/>
               <line x1="30" y1="180" x2="30" y2="20" stroke="#e2e8f0" stroke-width="2.5"/>
@@ -1200,16 +1240,16 @@
           <span class="circuit-line right"></span>
         </div>
         <div style="max-width:1020px; margin:16px auto 0 auto;">
-          <p class="fragment fade-up" style="font-size:0.84em; margin-bottom:14px;">
+          <p class="anim-item" style="font-size:0.84em; margin-bottom:14px;">
             <strong class="accent">Bias:</strong> Error caused by overly simple assumptions in the model, which may lead to underfitting.
           </p>
-          <p class="fragment fade-up" style="font-size:0.84em; margin-bottom:20px;">
+          <p class="anim-item" style="font-size:0.84em; margin-bottom:20px;">
             <strong class="accent">Variance:</strong> Error caused by the model being too sensitive to training data, which may lead to overfitting.
           </p>
-          <p class="fragment fade-up accent" style="font-size:0.9em; font-weight:700; margin-bottom:20px;">
+          <p class="anim-item accent" style="font-size:0.9em; font-weight:700; margin-bottom:20px;">
             The aim is to balance both so the model performs well on new data.
           </p>
-          <div class="pill-banner fragment fade-up" style="width:100%; box-sizing:border-box; text-align:left;">
+          <div class="pill-banner anim-item" style="width:100%; box-sizing:border-box; text-align:left;">
             <ul class="clean-list" style="margin:0;">
               <li>Simple models usually have high bias and low variance, which may cause underfitting.</li>
               <li>Complex models usually have low bias but high variance, which may cause overfitting.</li>
@@ -1225,7 +1265,7 @@
         <h2 style="text-decoration:underline; margin-bottom:18px;">Supervised Learning Algorithms</h2>
         <div class="grid-2" style="gap:28px; align-items:start;">
           <!-- Regression -->
-          <div class="card fragment fade-up">
+          <div class="card anim-item">
             <h3 style="text-align:center; text-decoration:underline; color:#fff; margin-bottom:10px;">Regression</h3>
             <div class="svg-panel" style="margin-bottom:12px;">
               <svg viewBox="0 0 320 185" width="100%" height="165" aria-label="Regression Chart">
@@ -1250,7 +1290,7 @@
             </ul>
           </div>
           <!-- Classification -->
-          <div class="card fragment fade-up">
+          <div class="card anim-item">
             <h3 style="text-align:center; text-decoration:underline; color:#fff; margin-bottom:10px;">Classification</h3>
             <div class="svg-panel" style="margin-bottom:12px;">
               <svg viewBox="0 0 320 185" width="100%" height="165" aria-label="Classification Chart">
@@ -1291,7 +1331,7 @@
         </div>
         <div class="grid-2" style="margin-top:16px; align-items:center;">
           <!-- House Price vs Area SVG -->
-          <div class="svg-panel fragment fade-up">
+          <div class="svg-panel anim-item">
             <div style="font-size:0.65em; font-weight:700; margin-bottom:6px;">Linear Regression: House Price vs. Area</div>
             <svg viewBox="0 0 360 250" width="100%" height="240" aria-label="House Price vs Area Scatter Plot">
               <g stroke="rgba(148,163,184,0.16)" stroke-width="1">
@@ -1315,12 +1355,12 @@
           </div>
           <!-- Right Problem & Table -->
           <div>
-            <p class="fragment fade-up" style="font-size:0.78em; margin-bottom:10px;">Can we predict a house's price from its living area?</p>
-            <p class="fragment fade-up" style="font-size:0.74em; color:var(--cyan); margin-bottom:14px;">
+            <p class="anim-item" style="font-size:0.78em; margin-bottom:10px;">Can we predict a house's price from its living area?</p>
+            <p class="anim-item" style="font-size:0.74em; color:var(--cyan); margin-bottom:14px;">
               Input: Living area &nbsp;•&nbsp; Output: House price<br>
               <span style="color:#e2e8f0;">Goal: Learn a relationship from existing examples.</span>
             </p>
-            <table class="ml-table fragment fade-up" style="max-width:420px; margin:0 auto; font-size:0.68em;">
+            <table class="ml-table anim-item" style="max-width:420px; margin:0 auto; font-size:0.68em;">
               <thead>
                 <tr><th>Living area (feet²)</th><th>Price (1000$s)</th></tr>
               </thead>
@@ -1349,7 +1389,7 @@
         <div class="grid-2-asym" style="margin-top:12px; align-items:center;">
           <!-- Left Diagrams & Equations -->
           <div style="display:flex; flex-direction:column; gap:14px; align-items:center;">
-            <div class="svg-panel fragment fade-up" style="width:320px;">
+            <div class="svg-panel anim-item" style="width:320px;">
               <svg viewBox="0 0 260 155" width="100%" height="145" aria-label="Training Flow">
                 <rect x="75" y="6" width="110" height="32" rx="6" fill="none" stroke="#00d4ff" stroke-width="1.8"/>
                 <text x="130" y="26" fill="#f8fafc" font-size="11" text-anchor="middle">Training set</text>
@@ -1365,20 +1405,20 @@
                 <text x="226" y="129" fill="#10b981" font-size="11" text-anchor="middle">predicted y</text>
               </svg>
             </div>
-            <div data-id="lr-formula" class="math-box fragment fade-up">
+            <div data-id="lr-formula" class="math-box anim-item">
               h<sub>θ</sub>(x) = θ<sub>0</sub> + θ<sub>1</sub>x
             </div>
-            <div class="math-box fragment fade-up" style="font-size:0.82em;">
+            <div class="math-box anim-item" style="font-size:0.82em;">
               h(x) = Σ<sub>i=0</sub><sup>n</sup> θ<sub>i</sub>x<sub>i</sub> = θ<sup>T</sup>x
             </div>
           </div>
           <!-- Right Steps -->
           <div class="card" style="font-size:0.82em; line-height:1.45;">
             <h3 style="text-align:center; margin-bottom:10px;">How Does Linear Regression Work?</h3>
-            <p class="fragment fade-up"><strong class="accent">1. Model Representation</strong><br>We represent the relationship between input and output using a linear equation: <code>hθ(x) = θ₀ + θ₁x</code></p>
-            <p class="fragment fade-up"><strong class="accent">2. Understanding the Parameters</strong><br>θ₀ = Intercept (constant term)<br>θ₁ = Slope (change in predicted price per unit increase in area).</p>
-            <p class="fragment fade-up"><strong class="accent">3. Learning from Data</strong><br>The algorithm learns the best values of θ₀ and θ₁ from the training examples.</p>
-            <p class="fragment fade-up" style="margin-bottom:0;"><strong class="accent">4. Making Predictions</strong><br>Once the parameters are learned, we provide a house's living area x to estimate its price ŷ.</p>
+            <p class="anim-item"><strong class="accent">1. Model Representation</strong><br>We represent the relationship between input and output using a linear equation: <code>hθ(x) = θ₀ + θ₁x</code></p>
+            <p class="anim-item"><strong class="accent">2. Understanding the Parameters</strong><br>θ₀ = Intercept (constant term)<br>θ₁ = Slope (change in predicted price per unit increase in area).</p>
+            <p class="anim-item"><strong class="accent">3. Learning from Data</strong><br>The algorithm learns the best values of θ₀ and θ₁ from the training examples.</p>
+            <p class="anim-item" style="margin-bottom:0;"><strong class="accent">4. Making Predictions</strong><br>Once the parameters are learned, we provide a house's living area x to estimate its price ŷ.</p>
           </div>
         </div>
         <aside class="notes">Break down how Linear Regression works: hypothesis function h_theta(x), intercept theta_0, slope theta_1, learning parameters from data, and predicting y-hat.</aside>
@@ -1394,7 +1434,7 @@
         </div>
         <div class="grid-2" style="margin-top:12px; align-items:center;">
           <!-- Residual Error Plot SVG -->
-          <div class="svg-panel fragment fade-up">
+          <div class="svg-panel anim-item">
             <div style="font-size:0.68em; font-weight:700; margin-bottom:6px;">Linear Regression Formula — Minimize Errors</div>
             <svg viewBox="0 0 320 220" width="100%" height="220" aria-label="Minimize Residual Errors">
               <line x1="40" y1="190" x2="295" y2="190" stroke="#60a5fa" stroke-width="2.5"/>
@@ -1413,7 +1453,7 @@
           </div>
           <!-- Clear Cost Formulas + Explanations -->
           <div style="display:flex; flex-direction:column; gap:12px; align-items:stretch;">
-            <div class="card fragment fade-up" style="padding:12px 16px;">
+            <div class="card anim-item" style="padding:12px 16px;">
               <div style="display:flex; align-items:center; justify-content:space-between; gap:12px;">
                 <div data-id="lr-formula" class="math-box" style="font-size:0.82em; padding:8px 14px;">
                   e<sup>(i)</sup> = h<sub>θ</sub>(x<sup>(i)</sup>) − y<sup>(i)</sup>
@@ -1423,7 +1463,7 @@
                 </span>
               </div>
             </div>
-            <div class="card fragment fade-up" style="padding:12px 16px;">
+            <div class="card anim-item" style="padding:12px 16px;">
               <div class="math-box" style="font-size:0.82em; padding:8px 14px; margin-bottom:8px;">
                 J(θ) = <span class="frac"><span class="num">1</span><span class="den">2m</span></span> Σ<sub>i=1</sub><sup>m</sup> (h<sub>θ</sub>(x<sup>(i)</sup>) − y<sup>(i)</sup>)<sup>2</sup>
               </div>
@@ -1431,7 +1471,7 @@
                 <strong class="accent">Mean Squared Error (MSE):</strong> Squares every error across <code>m</code> examples so big mistakes count more and errors don't cancel out.
               </div>
             </div>
-            <div class="card fragment fade-up" style="padding:12px 16px; border-color:var(--emerald);">
+            <div class="card anim-item" style="padding:12px 16px; border-color:var(--emerald);">
               <div style="display:flex; align-items:center; justify-content:space-between; gap:12px;">
                 <span style="font-size:0.74em; font-weight:700; color:#10b981;">Our Objective is:</span>
                 <div class="math-box" style="border-color:var(--emerald); font-size:0.82em; padding:8px 14px;">
@@ -1457,7 +1497,7 @@
         </div>
         <div class="grid-2-asym" style="margin-top:8px; align-items:center;">
           <!-- Left: Gradient Descent U-Curve SVG -->
-          <div class="svg-panel fragment fade-up">
+          <div class="svg-panel anim-item">
             <div style="font-size:0.68em; font-weight:700; margin-bottom:4px;">Walking Downhill to Minimum Cost</div>
             <svg viewBox="0 0 320 205" width="100%" height="195" aria-label="Gradient Descent Curve">
               <line x1="40" y1="175" x2="290" y2="175" stroke="#94a3b8" stroke-width="2"/>
@@ -1475,7 +1515,7 @@
           </div>
           <!-- Right: Update Rule + Clear Breakdown -->
           <div style="display:flex; flex-direction:column; gap:12px;">
-            <div class="card fragment fade-up" style="padding:14px 18px;">
+            <div class="card anim-item" style="padding:14px 18px;">
               <div data-id="lr-formula" class="math-box" style="font-size:0.86em; padding:10px 16px; margin-bottom:10px;">
                 θ<sub>j</sub> ← θ<sub>j</sub> − α
                 <span class="frac"><span class="num">∂J</span><span class="den">∂θ<sub>j</sub></span></span>
@@ -1485,7 +1525,7 @@
                 • <strong class="accent">∂J / ∂θ<sub>j</sub> (Gradient / Slope):</strong> Tells which way is uphill — subtracting it moves <strong>downhill</strong> toward minimum error!
               </div>
             </div>
-            <div class="card fragment fade-up" style="padding:12px 18px;">
+            <div class="card anim-item" style="padding:12px 18px;">
               <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:8px;">
                 <span style="font-size:0.7em; color:var(--cyan); font-weight:700;">Once parameters are learned:</span>
                 <div class="math-box" style="font-size:0.8em; padding:6px 12px;">ŷ = θ<sub>0</sub> + θ<sub>1</sub>x</div>
@@ -1510,7 +1550,7 @@
         </div>
         <div class="grid-2-asym" style="margin-top:16px; align-items:center;">
           <!-- Sigmoid S-Curve SVG -->
-          <div class="svg-panel fragment fade-up">
+          <div class="svg-panel anim-item">
             <div style="font-size:0.72em; font-weight:700; margin-bottom:6px;">Logistic Regression</div>
             <svg viewBox="0 0 320 240" width="100%" height="235" aria-label="Sigmoid S-Curve">
               <line x1="48" y1="205" x2="290" y2="205" stroke="#f59e0b" stroke-width="3"/>
@@ -1529,14 +1569,14 @@
           </div>
           <!-- Formulas & Bullets -->
           <div style="display:flex; flex-direction:column; gap:16px; align-items:flex-start;">
-            <div data-id="sigmoid-eq" class="math-box fragment fade-up" style="font-size:0.78em;">
+            <div data-id="sigmoid-eq" class="math-box anim-item" style="font-size:0.78em;">
               P(y = 1 | x) = <span class="accent">σ</span>(w<sup>T</sup>x + b) =
               <span class="frac"><span class="num accent">1</span><span class="den">1 + e<sup>−(w<sup>T</sup>x+b)</sup></span></span>
             </div>
-            <div class="math-box fragment fade-up" style="font-size:0.78em;">
+            <div class="math-box anim-item" style="font-size:0.78em;">
               <span class="accent">σ</span>(z) = <span class="frac"><span class="num accent">1</span><span class="den">1 + e<sup>−z</sup></span></span>
             </div>
-            <ul class="clean-list fragment fade-up" style="margin-top:8px;">
+            <ul class="clean-list anim-item" style="margin-top:8px;">
               <li><strong class="accent">Classification:</strong> Predicts categorical outcomes such as spam/not spam or pass/fail.</li>
               <li><strong class="accent">Sigmoid Function:</strong> Converts a linear output into a probability between 0 and 1.</li>
               <li><strong class="accent">Decision Boundary:</strong> Classifies data using a threshold, typically 0.5.</li>
@@ -1555,7 +1595,7 @@
         </div>
         <div style="display:grid; grid-template-columns:0.85fr 1.35fr 0.9fr; gap:18px; align-items:center; margin-top:10px;">
           <!-- Left Table -->
-          <div class="fragment fade-up">
+          <div class="anim-item">
             <table class="ml-table" style="font-size:0.68em;">
               <thead><tr><th>Hours Study</th><th>Pass (1) / Fail (0)</th></tr></thead>
               <tbody>
@@ -1568,7 +1608,7 @@
             </table>
           </div>
           <!-- Middle Details -->
-          <div class="fragment fade-up" style="text-align:left; font-size:0.72em; line-height:1.42;">
+          <div class="anim-item" style="text-align:left; font-size:0.72em; line-height:1.42;">
             <p><strong class="accent">Objective:</strong> Binary Classification<br>Predicts the probability of an outcome, such as Pass (1) or Fail (0).</p>
             <p data-id="sigmoid-eq"><strong class="accent">1. Sigmoid Function</strong><br>P(y = 1) = 1 / (1 + e<sup>−z</sup>)<br>where z = w<sub>0</sub> + w<sub>1</sub>x</p>
             <p><strong class="accent">2. Decision Rule</strong><br>• Probability ≥ 0.5 → Pass (1)<br>• Probability &lt; 0.5 → Fail (0)</p>
@@ -1576,10 +1616,10 @@
           </div>
           <!-- Right Meme -->
           <div style="display:flex; justify-content:center;">
-            <img class="asset-frame fragment fade-up" src="./assets/slide24-meme.png" alt="Me After 5 Minutes of Studying Meme" style="max-width:100%; max-height:260px;" />
+            <img class="asset-frame anim-item" src="./assets/slide24-meme.png" alt="Me After 5 Minutes of Studying Meme" style="max-width:100%; max-height:260px;" />
           </div>
         </div>
-        <div class="pill-banner fragment fade-up" style="margin-top:14px; font-size:0.72em;">
+        <div class="pill-banner anim-item" style="margin-top:14px; font-size:0.72em;">
           <strong class="accent">Key Idea:</strong> Logistic Regression uses the sigmoid function to convert predictions into probabilities between 0 and 1.
         </div>
         <aside class="notes">Walk through the Hours Studied vs. Pass/Fail binary classification example and the 0.5 probability decision threshold.</aside>
@@ -1588,10 +1628,10 @@
       <!-- SLIDE 25: Thank You -->
       <section data-transition="convex" data-background-transition="fade">
         <div class="cyber-hero-frame" style="margin-top:110px; padding:54px 48px;">
-          <p class="fragment fade-up" style="font-family:'Orbitron',sans-serif; font-size:0.95em; letter-spacing:0.18em; color:#cbd5e1; margin-bottom:14px;">
+          <p class="anim-item" style="font-family:'Orbitron',sans-serif; font-size:0.95em; letter-spacing:0.18em; color:#cbd5e1; margin-bottom:14px;">
             SEE YOU NEXT TIME
           </p>
-          <h1 class="fragment fade-up" style="font-size:2.8em; color:#ffffff; text-shadow:0 0 28px rgba(0,212,255,0.48);">
+          <h1 class="anim-item" style="font-size:2.8em; color:#ffffff; text-shadow:0 0 28px rgba(0,212,255,0.48);">
             THANK YOU
           </h1>
         </div>
