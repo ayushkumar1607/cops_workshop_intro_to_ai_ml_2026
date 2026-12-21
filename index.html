@@ -592,6 +592,24 @@
       .reveal .controls {
         display: none !important;
       }
+      .mobile-2col {
+        grid-template-columns: 1fr 1fr !important;
+        gap: 8px !important;
+        padding: 10px !important;
+      }
+      .mobile-2col img.asset-frame,
+      .mobile-2col .svg-panel {
+        max-height: 68px !important;
+        height: 64px !important;
+        padding: 4px !important;
+      }
+      .mobile-2col .svg-panel svg {
+        max-height: 54px !important;
+      }
+      .mobile-2col-list {
+        columns: 2 !important;
+        column-gap: 14px !important;
+      }
     }
   </style>
 </head>
@@ -713,7 +731,7 @@
       <!-- SLIDE 5: Applications of AI/ML -->
       <section data-transition="convex" data-background-transition="fade">
         <div class="grid-2-asym" style="height:590px;">
-          <div class="card anim-item" style="display:grid; grid-template-columns:1fr 1fr; gap:14px; align-items:center; justify-items:center; padding:18px;">
+          <div class="card anim-item mobile-2col" style="display:grid; grid-template-columns:1fr 1fr; gap:14px; align-items:center; justify-items:center; padding:18px;">
             <img class="asset-frame" src="./assets/slide05-robot.png" alt="Autonomous Delivery Robot" style="height:125px; width:100%; object-fit:cover;" />
             <!-- Candlestick Chart SVG -->
             <div class="svg-panel" style="width:100%; height:125px; display:flex; align-items:center; justify-content:center;">
@@ -747,7 +765,7 @@
           </div>
           <div style="text-align:left;">
             <h2 style="margin-bottom:14px;">APPLICATIONS OF <span class="accent">AI/ML</span></h2>
-            <ul class="clean-list anim-item" style="columns:1; font-size:0.98em;">
+            <ul class="clean-list anim-item mobile-2col-list" style="columns:1; font-size:0.98em;">
               <li>Healthcare</li>
               <li>Finance</li>
               <li>Retail</li>
