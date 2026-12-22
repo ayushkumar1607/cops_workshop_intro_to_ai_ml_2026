@@ -37,11 +37,14 @@ Reveal.initialize({
       btn.dataset.index = String(idx);
       btn.innerHTML = `<span class="jump-num">${String(idx + 1).padStart(2, '0')}</span><span>${title}</span>`;
       btn.addEventListener('click', () => {
-        const target = sections[idx];
-        if (target) {
-          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        const viewport = document.querySelector('.reveal-viewport');
+        const snapPoints = Array.from(document.querySelectorAll('.scroll-snap-point'));
+        if (viewport && snapPoints[idx]) {
+          const top = snapPoints[idx].getBoundingClientRect().top + viewport.scrollTop;
+          viewport.scrollTo({ top, behavior: 'smooth' });
+        } else if (sections[idx]) {
+          sections[idx].scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
-        Reveal.slide(idx);
         menu.classList.remove('is-open');
         trigger.setAttribute('aria-expanded', 'false');
       });
