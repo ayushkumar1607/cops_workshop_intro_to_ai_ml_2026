@@ -2,6 +2,8 @@
 
 An interactive, animated **Reveal.js (v5.2.1)** presentation (`1280×720`, 16:9) for the **2026 Introduction to AI-ML Workshop**.
 
+Vercel Link https://cops-workshop-intro-to-ai-ml-2026.vercel.app/
+
 ## Controls & Shortcuts
 - **Next / Previous Slide:** `Space` / `Arrow Keys`
 - **Speaker Notes:** Press `S`
