@@ -231,6 +231,12 @@ body,
   border: 1px solid rgba(15, 23, 42, 0.18);
   box-shadow: 0 6px 18px rgba(15, 23, 42, 0.10);
 }
+.reveal .code-snippet code {
+  background: transparent !important;
+  color: inherit !important;
+  padding: 0 !important;
+  font-size: 1em !important;
+}
 .tok-kw { color: #93c5fd; }
 .tok-cls { color: #fdba74; }
 .tok-fn { color: #6ee7b7; }
