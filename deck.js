@@ -35,6 +35,46 @@ Reveal.initialize({
   });
 })();
 
+/* Fullscreen Toggle (Esc exits fullscreen) */
+(function initFullscreenToggle() {
+  const fsBtn = document.getElementById('fs-toggle');
+  if (!fsBtn) return;
+
+  function syncLabel() {
+    const isFs = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+    fsBtn.textContent = isFs ? '✕ Exit' : '⛶ Full';
+    fsBtn.title = isFs ? 'Exit Fullscreen (Esc)' : 'Enter Fullscreen';
+  }
+
+  fsBtn.addEventListener('click', async () => {
+    const docEl = document.documentElement;
+    const isFs = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+    try {
+      if (!isFs) {
+        if (docEl.requestFullscreen) await docEl.requestFullscreen();
+        else if (docEl.webkitRequestFullscreen) docEl.webkitRequestFullscreen();
+      } else {
+        if (document.exitFullscreen) await document.exitFullscreen();
+        else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+      }
+    } catch (_) {}
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && (document.fullscreenElement || document.webkitFullscreenElement)) {
+      if (document.exitFullscreen) document.exitFullscreen().catch(() => {});
+      else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+    }
+  });
+
+  document.addEventListener('fullscreenchange', () => {
+    syncLabel();
+    setTimeout(() => Reveal.layout(), 150);
+  });
+  document.addEventListener('webkitfullscreenchange', syncLabel);
+  syncLabel();
+})();
+
 /* Slide Jump Menu (inspired by Deck Foundry) */
 (function initJumpMenu() {
   const trigger = document.getElementById('jump-trigger');
