@@ -6,7 +6,7 @@ Reveal.initialize({
   scrollSnap: 'mandatory',
   width: isMobileViewport ? window.innerWidth : 1280,
   height: isMobileViewport ? window.innerHeight : 720,
-  margin: isMobileViewport ? 0.02 : 0.04,
+  margin: isMobileViewport ? 0.02 : 0.015,
   minScale: isMobileViewport ? 1 : 0.15,
   maxScale: isMobileViewport ? 1 : 2.0,
   touch: true,

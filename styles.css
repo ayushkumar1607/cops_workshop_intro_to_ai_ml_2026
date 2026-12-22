@@ -197,16 +197,16 @@ body,
    ========================================================= */
 .reveal {
   z-index: 2;
-  font-size: 24px;
+  font-size: 28px;
 }
 .reveal .slides section {
-  padding: 58px 40px 24px 40px;
+  padding: 54px 26px 18px 26px;
   box-sizing: border-box;
   height: 100%;
   color: var(--ink);
   display: flex !important;
   flex-direction: column !important;
-  justify-content: center !important;
+  justify-content: space-between !important;
 }
 .reveal h1, .reveal h2, .reveal h3 {
   font-family: var(--display);
@@ -485,6 +485,13 @@ body,
   padding: 4px 12px;
 }
 
+.grid-2,
+.grid-2-asym,
+.grid-3,
+.grid-2x2 {
+  width: 100%;
+  flex: 1;
+}
 .grid-2 {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -500,21 +507,25 @@ body,
 .grid-3 {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
+  gap: 20px;
   align-items: stretch;
 }
 .grid-2x2 {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 16px;
+  gap: 18px;
+  align-items: stretch;
 }
 
 .card {
-  background: rgba(255, 255, 255, 0.62);
+  background: rgba(255, 255, 255, 0.65);
   border: 1px solid rgba(15, 23, 42, 0.09);
   border-radius: 16px;
-  padding: 18px 22px;
+  padding: 22px 24px;
   text-align: left;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
   box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
   backdrop-filter: blur(10px);
   transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.28s ease;
@@ -569,9 +580,9 @@ body,
 .reveal ul.clean-list li {
   position: relative;
   padding-left: 20px;
-  margin-bottom: 10px;
-  font-size: 0.78em;
-  line-height: 1.44;
+  margin-bottom: 12px;
+  font-size: 0.82em;
+  line-height: 1.46;
   color: var(--ink-2);
 }
 .reveal ul.clean-list li::before {
