@@ -940,6 +940,19 @@ body,
 /* =========================================================
    PRINT / PDF EXPORT (?print-pdf)
    ========================================================= */
+html.print-pdf .jump-trigger,
+html.print-pdf .jump-menu,
+html.print-pdf .fs-float-btn,
+html.print-pdf .scroll-hint,
+html.print-pdf .hud-topbar {
+  display: none !important;
+}
+html.print-pdf .reveal .slides section,
+html.print-pdf .reveal .anim-item {
+  opacity: 1 !important;
+  transform: none !important;
+  transition: none !important;
+}
 @media print {
   @page {
     size: 1280px 720px;
@@ -948,7 +961,8 @@ body,
   .jump-trigger,
   .jump-menu,
   .fs-float-btn,
-  .scroll-hint {
+  .scroll-hint,
+  .hud-topbar {
     display: none !important;
   }
   .reveal .slides section,

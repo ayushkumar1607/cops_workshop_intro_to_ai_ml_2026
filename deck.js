@@ -7,7 +7,7 @@ Reveal.initialize({
   scrollSnap: isPrintPdf ? undefined : 'mandatory',
   width: isMobileViewport && !isPrintPdf ? window.innerWidth : 1280,
   height: isMobileViewport && !isPrintPdf ? window.innerHeight : 720,
-  margin: isMobileViewport && !isPrintPdf ? 0.02 : 0.015,
+  margin: isPrintPdf ? 0.04 : (isMobileViewport ? 0.02 : 0.015),
   minScale: isMobileViewport && !isPrintPdf ? 1 : 0.15,
   maxScale: isMobileViewport && !isPrintPdf ? 1 : 2.0,
   pdfMaxPagesPerSlide: 1,
