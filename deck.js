@@ -1,14 +1,17 @@
 const isMobileViewport = window.innerWidth <= 900;
+const isPrintPdf = window.location.search.includes('print-pdf');
 
 Reveal.initialize({
-  view: 'scroll',
-  scrollProgress: true,
-  scrollSnap: 'mandatory',
-  width: isMobileViewport ? window.innerWidth : 1280,
-  height: isMobileViewport ? window.innerHeight : 720,
-  margin: isMobileViewport ? 0.02 : 0.015,
-  minScale: isMobileViewport ? 1 : 0.15,
-  maxScale: isMobileViewport ? 1 : 2.0,
+  view: isPrintPdf ? undefined : 'scroll',
+  scrollProgress: !isPrintPdf,
+  scrollSnap: isPrintPdf ? undefined : 'mandatory',
+  width: isMobileViewport && !isPrintPdf ? window.innerWidth : 1280,
+  height: isMobileViewport && !isPrintPdf ? window.innerHeight : 720,
+  margin: isMobileViewport && !isPrintPdf ? 0.02 : 0.015,
+  minScale: isMobileViewport && !isPrintPdf ? 1 : 0.15,
+  maxScale: isMobileViewport && !isPrintPdf ? 1 : 2.0,
+  pdfMaxPagesPerSlide: 1,
+  pdfSeparateFragments: false,
   touch: true,
   controls: !isMobileViewport,
   hash: true,

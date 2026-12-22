@@ -936,3 +936,25 @@ body,
     column-gap: 14px !important;
   }
 }
+
+/* =========================================================
+   PRINT / PDF EXPORT (?print-pdf)
+   ========================================================= */
+@media print {
+  @page {
+    size: 1280px 720px;
+    margin: 0;
+  }
+  .jump-trigger,
+  .jump-menu,
+  .fs-float-btn,
+  .scroll-hint {
+    display: none !important;
+  }
+  .reveal .slides section,
+  .reveal .anim-item {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
