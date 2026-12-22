@@ -37,6 +37,10 @@ Reveal.initialize({
       btn.dataset.index = String(idx);
       btn.innerHTML = `<span class="jump-num">${String(idx + 1).padStart(2, '0')}</span><span>${title}</span>`;
       btn.addEventListener('click', () => {
+        const target = sections[idx];
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
         Reveal.slide(idx);
         menu.classList.remove('is-open');
         trigger.setAttribute('aria-expanded', 'false');
