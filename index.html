@@ -43,6 +43,7 @@
     </div>
     <div class="hud-right">
       <img class="hud-logo-sntc" src="./assets/sntc-logo.png" alt="SNTC Logo" />
+      <button class="mode-toggle" id="mode-toggle" type="button" aria-label="Switch presentation mode">🎞 Deck</button>
       <button class="jump-trigger" id="jump-trigger" type="button" aria-expanded="false" aria-label="Jump to slide">1 / 25 ▾</button>
     </div>
   </header>
@@ -268,7 +269,7 @@
               <h3 style="margin:0;">SUPERVISED LEARNING</h3>
             </div>
             <ul class="clean-list">
-              <li>Training model on a labeled data.</li>
+              <li>Training model on labeled data.</li>
               <li>Each datapoint has a correct output.</li>
               <li style="margin-bottom:0;">Commonly applied in tasks like classification (e.g., identifying spam emails) and regression (e.g., estimating housing prices).</li>
             </ul>
@@ -279,7 +280,7 @@
               <h3 style="margin:0;">UNSUPERVISED LEARNING</h3>
             </div>
             <ul class="clean-list">
-              <li>Training model on UNlabeled data.</li>
+              <li>Training model on unlabeled data.</li>
               <li>THERE IS A HIDDEN PATTERN IN THE DATA</li>
               <li style="margin-bottom:0;">MODEL LEARNS TO IDENTIFY THESE PATTERNS</li>
             </ul>
@@ -290,8 +291,8 @@
               <h3 style="margin:0;">REINFORCEMENT LEARNING</h3>
             </div>
             <ul class="clean-list">
-              <li>AI AGENTS RECIEVES REWARDS / PENALTIES BASED ON ITS ACTIONS.</li>
-              <li>AGENNTS TRY’S TO MAXIMISE ITS REWARD.</li>
+              <li>AI AGENTS RECEIVE REWARDS / PENALTIES BASED ON THEIR ACTIONS.</li>
+              <li>AGENTS TRY TO MAXIMISE THEIR REWARD.</li>
               <li style="margin-bottom:0;">BASED ON TRIAL AND ERROR.</li>
             </ul>
           </div>
@@ -382,12 +383,12 @@
         <div class="grid-2" style="height:500px;">
           <div style="text-align:left;">
             <div class="pill-banner anim-item" style="width:100%; box-sizing:border-box; font-weight:600; margin-bottom:22px;">
-              DATA (INPUTS)) * WEIGHTS (MATRICES) + BIAS = PREDICTIONS (OUTPUTS)
+              DATA (INPUTS) * WEIGHTS (MATRICES) + BIAS = PREDICTIONS (OUTPUTS)
             </div>
             <div class="anim-item">
               <h3 style="font-size:1.05em; margin-bottom:10px;">WHAT IS DATA?</h3>
               <div class="pill-banner" style="width:100%; box-sizing:border-box; border-left-color:var(--orange);">
-                DATA IS A RAW INFORMATION - NUMBERS , TEXT , IMAGES , AUDIO ETC . THAT MACHINES CAN PROCESS TO FIND PATTERNS AND MAKE PREDICTIONS
+                DATA IS RAW INFORMATION - NUMBERS, TEXT, IMAGES, AUDIO, ETC. THAT MACHINES CAN PROCESS TO FIND PATTERNS AND MAKE PREDICTIONS
               </div>
             </div>
           </div>
@@ -573,24 +574,29 @@
             <li style="margin-bottom:0;"><strong class="accent-emerald">Normalization:</strong> Adjust values to have zero mean and unit variance.</li>
           </ul>
         </div>
-        <div class="svg-panel anim-item" style="max-width:740px; margin:0 auto; padding:14px 24px;">
-          <div style="font-weight:700; font-size:0.86em; margin-bottom:10px;">Feature scaling</div>
-          <div style="display:flex; justify-content:space-around; align-items:flex-start; gap:24px;">
-            <div style="text-align:center;">
-              <div style="color:var(--blue); font-weight:700; font-size:0.75em; margin-bottom:8px;">↙ Normalization</div>
-              <div class="math-box" style="font-size:0.75em; padding:10px 14px;">
-                X<sub>new</sub> =
-                <span class="frac"><span class="num">X − X<sub>min</sub></span><span class="den">X<sub>max</sub> − X<sub>min</sub></span></span>
+        <div class="grid-2" style="align-items:center; gap:20px;">
+          <div class="svg-panel anim-item" style="padding:14px 20px;">
+            <div style="font-weight:700; font-size:0.86em; margin-bottom:10px;">Feature scaling</div>
+            <div style="display:flex; justify-content:space-around; align-items:flex-start; gap:16px;">
+              <div style="text-align:center;">
+                <div style="color:var(--blue); font-weight:700; font-size:0.72em; margin-bottom:6px;">↙ Normalization</div>
+                <div class="math-box" style="font-size:0.70em; padding:8px 12px;">
+                  X<sub>new</sub> =
+                  <span class="frac"><span class="num">X − X<sub>min</sub></span><span class="den">X<sub>max</sub> − X<sub>min</sub></span></span>
+                </div>
               </div>
-            </div>
-            <div style="text-align:center;">
-              <div style="color:var(--orange); font-weight:700; font-size:0.75em; margin-bottom:8px;">↘ Standardization</div>
-              <div class="math-box" style="font-size:0.75em; padding:10px 14px;">
-                X' =
-                <span class="frac"><span class="num">X − Mean</span><span class="den">Standard deviation</span></span>
+              <div style="text-align:center;">
+                <div style="color:var(--orange); font-weight:700; font-size:0.72em; margin-bottom:6px;">↘ Standardization</div>
+                <div class="math-box" style="font-size:0.70em; padding:8px 12px;">
+                  X' =
+                  <span class="frac"><span class="num">X − Mean</span><span class="den">Std Dev</span></span>
+                </div>
               </div>
             </div>
           </div>
+          <pre class="code-snippet anim-item" style="margin:0;"><code><span class="tok-kw">from</span> sklearn.preprocessing <span class="tok-kw">import</span> <span class="tok-cls">StandardScaler</span>
+scaler = <span class="tok-cls">StandardScaler</span>()
+X_scaled = scaler.<span class="tok-fn">fit_transform</span>(X)</code></pre>
         </div>
         <aside class="notes">Explain why features on different scales (Age 0-100 vs Income 0-1,000,000) hurt gradient-based models, and contrast Min-Max Normalization with Z-score Standardization.</aside>
       </section>
@@ -631,6 +637,8 @@
             </table>
           </div>
         </div>
+        <pre class="code-snippet anim-item" style="max-width:980px; margin:14px auto 0 auto;"><code><span class="tok-kw">from</span> sklearn.preprocessing <span class="tok-kw">import</span> <span class="tok-cls">OneHotEncoder</span>
+encoded = <span class="tok-cls">OneHotEncoder</span>().<span class="tok-fn">fit_transform</span>([[<span class="tok-str">"Apple"</span>], [<span class="tok-str">"Chicken"</span>], [<span class="tok-str">"Broccoli"</span>]])</code></pre>
         <aside class="notes">Show how categorical text is converted into numbers using Label Encoding (ordinal integers) vs. One-Hot Encoding (binary indicator columns).</aside>
       </section>
 
@@ -640,9 +648,9 @@
           <h2 data-id="model-fit-title">Overfitting and <span class="accent-orange">Underfitting</span></h2>
           <span data-id="model-fit-badge" class="sticker peach">generalization</span>
         </div>
-        <div class="grid-3" style="margin-top:24px;">
-          <div class="svg-panel anim-item">
-            <svg viewBox="0 0 280 210" width="100%" height="270" aria-label="Underfitting">
+        <div class="grid-3" style="margin-top:16px;">
+          <div class="svg-panel anim-item fit-highlight" id="fit-card-0">
+            <svg viewBox="0 0 280 210" width="100%" height="240" aria-label="Underfitting">
               <line x1="30" y1="180" x2="260" y2="180" stroke="#334155" stroke-width="2.5"/>
               <line x1="30" y1="180" x2="30" y2="20" stroke="#334155" stroke-width="2.5"/>
               <text x="15" y="25" fill="#334155" font-size="14">Y</text>
@@ -658,8 +666,8 @@
             </svg>
             <h3 class="accent-blue" style="margin:6px 0 0 0;">Underfitting</h3>
           </div>
-          <div class="svg-panel anim-item">
-            <svg viewBox="0 0 280 210" width="100%" height="270" aria-label="Balanced Fit">
+          <div class="svg-panel anim-item" id="fit-card-1">
+            <svg viewBox="0 0 280 210" width="100%" height="240" aria-label="Balanced Fit">
               <line x1="30" y1="180" x2="260" y2="180" stroke="#334155" stroke-width="2.5"/>
               <line x1="30" y1="180" x2="30" y2="20" stroke="#334155" stroke-width="2.5"/>
               <text x="15" y="25" fill="#334155" font-size="14">Y</text>
@@ -675,8 +683,8 @@
             </svg>
             <h3 class="accent-emerald" style="margin:6px 0 0 0;">Balanced</h3>
           </div>
-          <div class="svg-panel anim-item">
-            <svg viewBox="0 0 280 210" width="100%" height="270" aria-label="Overfitting">
+          <div class="svg-panel anim-item" id="fit-card-2">
+            <svg viewBox="0 0 280 210" width="100%" height="240" aria-label="Overfitting">
               <line x1="30" y1="180" x2="260" y2="180" stroke="#334155" stroke-width="2.5"/>
               <line x1="30" y1="180" x2="30" y2="20" stroke="#334155" stroke-width="2.5"/>
               <text x="15" y="25" fill="#334155" font-size="14">Y</text>
@@ -692,6 +700,12 @@
             </svg>
             <h3 style="color:#ef4444; margin:6px 0 0 0;">Overfitting</h3>
           </div>
+        </div>
+        <div class="live-demo-bar anim-item">
+          <button class="fit-btn is-active" type="button">Degree 1 (Underfit)</button>
+          <button class="fit-btn" type="button">Degree 2 (Balanced)</button>
+          <button class="fit-btn" type="button">Degree 10 (Overfit)</button>
+          <span id="fit-status" style="font-family:var(--mono); color:var(--blue); font-weight:700;">Train Error: High · Test Error: High (Too simple)</span>
         </div>
         <aside class="notes">Visualize Underfitting (too simple, misses curve), Balanced (captures true trend), and Overfitting (memorizes noise in training points).</aside>
       </section>
@@ -749,9 +763,9 @@
               </svg>
             </div>
             <ul class="clean-list" style="font-size:0.88em;">
-              <li>1. Predict Continuos Numerical Value.</li>
-              <li>2. Output can take infinitely many Real Values..</li>
-              <li style="margin-bottom:0;">3. Example- Predicting future price of a Stock</li>
+              <li>1. Predict Continuous Numerical Value.</li>
+              <li>2. Output can take infinitely many Real Values.</li>
+              <li style="margin-bottom:0;">3. Example - Predicting future price of a Stock</li>
             </ul>
           </div>
           <div class="card card-orange anim-item">
@@ -778,7 +792,7 @@
             <ul class="clean-list" style="font-size:0.86em;">
               <li>1. Predicting Output from a discrete finite set of Categories/ Classes.</li>
               <li>2. These Output are qualitative like deciding given email is spam or not or at any time stock price will go up or down.</li>
-              <li style="margin-bottom:0;">3. There can many categroies. When there are only 2 categories, we call this binary classification in which output is yes or no.</li>
+              <li style="margin-bottom:0;">3. There can be many categories. When there are only 2 categories, we call this binary classification in which output is yes or no.</li>
             </ul>
           </div>
         </div>
@@ -803,7 +817,7 @@
               </g>
               <line x1="45" y1="215" x2="340" y2="215" stroke="#334155" stroke-width="2"/>
               <line x1="45" y1="215" x2="45" y2="20" stroke="#334155" stroke-width="2"/>
-              <line x1="56" y1="198" x2="330" y2="36" stroke="#f97316" stroke-width="3"/>
+              <line id="lr-live-line" x1="45" y1="185" x2="330" y2="40" stroke="#f97316" stroke-width="3.5"/>
               <g fill="#2563eb" opacity="0.85">
                 <circle cx="66" cy="195" r="4"/><circle cx="82" cy="180" r="4"/><circle cx="96" cy="176" r="4"/>
                 <circle cx="118" cy="162" r="4"/><circle cx="136" cy="144" r="4"/><circle cx="155" cy="142" r="4"/>
@@ -834,6 +848,11 @@
               </tbody>
             </table>
           </div>
+        </div>
+        <div class="live-demo-bar anim-item">
+          <label>θ₀ (Intercept): <input id="lr-theta0" type="range" min="-50" max="200" step="5" value="25" /> <span id="lr-theta0-val">25</span></label>
+          <label>θ₁ (Slope): <input id="lr-theta1" type="range" min="0.05" max="0.28" step="0.01" value="0.16" /> <span id="lr-theta1-val">0.16</span></label>
+          <span style="font-family:var(--mono); font-weight:700; color:var(--orange);">Cost J(θ) ≈ <span id="lr-mse-val">820</span></span>
         </div>
         <aside class="notes">Introduce Linear Regression using the classic house price vs. living area dataset.</aside>
       </section>
@@ -868,6 +887,9 @@
             <div class="math-box anim-item" style="font-size:0.82em;">
               h(x) = Σ<sub>i=0</sub><sup>n</sup> θ<sub>i</sub>x<sub>i</sub> = θ<sup>T</sup>x
             </div>
+            <pre class="code-snippet anim-item" style="width:100%; box-sizing:border-box; margin:0;"><code><span class="tok-kw">from</span> sklearn.linear_model <span class="tok-kw">import</span> <span class="tok-cls">LinearRegression</span>
+model = <span class="tok-cls">LinearRegression</span>().<span class="tok-fn">fit</span>(X, y)
+price = model.<span class="tok-fn">predict</span>([[<span class="tok-num">2104</span>]])</code></pre>
           </div>
           <div class="card card-blue anim-item" style="font-size:0.80em; line-height:1.45;">
             <h3 style="text-align:center; margin-bottom:10px;">How Does Linear Regression Work?</h3>
@@ -1007,6 +1029,7 @@
               <text x="20" y="125" fill="#334155" font-size="13" font-weight="700">Y</text>
               <text x="165" y="230" fill="#334155" font-size="13" font-weight="700">X</text>
               <path d="M58 195 C140 195, 160 58, 260 58" fill="none" stroke="#2563eb" stroke-width="5"/>
+              <circle id="logreg-dot" cx="171" cy="109" r="7" fill="#10b981" stroke="#ffffff" stroke-width="2"/>
               <text x="115" y="118" fill="#334155" font-size="11" text-anchor="middle">S-shaped</text>
               <text x="115" y="132" fill="#334155" font-size="11" text-anchor="middle">curve</text>
               <text x="225" y="124" fill="#334155" font-size="10.5" text-anchor="middle">Predicted Y lies</text>
@@ -1029,6 +1052,11 @@
               </ul>
             </div>
           </div>
+        </div>
+        <div class="live-demo-bar anim-item">
+          <label>Hours Studied: <input id="logreg-hours" type="range" min="0" max="50" step="1" value="28" /> <span id="logreg-hours-val">28h</span></label>
+          <span style="font-family:var(--mono); font-weight:700;">P(Pass) = <span id="logreg-prob" class="accent-blue">0.62</span></span>
+          <span id="logreg-pred" style="font-family:var(--mono); font-weight:800; color:#10b981;">PASS (1)</span>
         </div>
         <aside class="notes">Introduce Logistic Regression for classification, showing how the sigmoid function maps any real number z into a probability in (0, 1).</aside>
       </section>
@@ -1065,6 +1093,8 @@
         <div class="pill-banner anim-item" style="margin-top:14px; font-size:0.70em; border-left-color:var(--emerald);">
           <strong class="accent-emerald">Key Idea:</strong> Logistic Regression uses the sigmoid function to convert predictions into probabilities between 0 and 1.
         </div>
+        <pre class="code-snippet anim-item" style="max-width:980px; margin:10px auto 0 auto;"><code><span class="tok-kw">from</span> sklearn.linear_model <span class="tok-kw">import</span> <span class="tok-cls">LogisticRegression</span>
+clf = <span class="tok-cls">LogisticRegression</span>().<span class="tok-fn">fit</span>(hours, passed)  <span class="tok-com"># clf.predict([[28]]) -> [1]</span></code></pre>
         <aside class="notes">Walk through the Hours Studied vs. Pass/Fail binary classification example and the 0.5 probability decision threshold.</aside>
       </section>
 
