@@ -1,11 +1,9 @@
 const isMobileViewport = window.innerWidth <= 900;
-const urlParams = new URLSearchParams(window.location.search);
-const isDeckMode = urlParams.get('mode') === 'deck';
 
 Reveal.initialize({
-  view: isDeckMode ? undefined : 'scroll',
-  scrollProgress: !isDeckMode,
-  scrollSnap: isDeckMode ? undefined : 'mandatory',
+  view: 'scroll',
+  scrollProgress: true,
+  scrollSnap: 'mandatory',
   width: isMobileViewport ? window.innerWidth : 1280,
   height: isMobileViewport ? window.innerHeight : 720,
   margin: isMobileViewport ? 0.02 : 0.015,
@@ -21,20 +19,6 @@ Reveal.initialize({
   plugins: [ RevealNotes ]
 });
 
-/* Scroll / Deck Mode Toggle */
-(function initModeToggle() {
-  const modeBtn = document.getElementById('mode-toggle');
-  if (!modeBtn) return;
-  modeBtn.textContent = isDeckMode ? '📜 Scroll' : '🎞 Deck';
-  modeBtn.title = isDeckMode ? 'Switch to Scroll View' : 'Switch to Presenter Deck Mode (supports S for notes)';
-  modeBtn.addEventListener('click', () => {
-    const nextUrl = new URL(window.location.href);
-    if (isDeckMode) nextUrl.searchParams.delete('mode');
-    else nextUrl.searchParams.set('mode', 'deck');
-    window.location.href = nextUrl.toString();
-  });
-})();
-
 /* Fullscreen Toggle (Esc exits fullscreen) */
 (function initFullscreenToggle() {
   const fsBtn = document.getElementById('fs-toggle');
@@ -42,7 +26,7 @@ Reveal.initialize({
 
   function syncLabel() {
     const isFs = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
-    fsBtn.textContent = isFs ? '✕ Exit' : '⛶ Full';
+    fsBtn.textContent = isFs ? '✕ Exit Fullscreen' : '⛶ Fullscreen';
     fsBtn.title = isFs ? 'Exit Fullscreen (Esc)' : 'Enter Fullscreen';
   }
 
@@ -93,17 +77,13 @@ Reveal.initialize({
       btn.dataset.index = String(idx);
       btn.innerHTML = `<span class="jump-num">${String(idx + 1).padStart(2, '0')}</span><span>${title}</span>`;
       btn.addEventListener('click', () => {
-        if (isDeckMode) {
-          Reveal.slide(idx);
-        } else {
-          const viewport = document.querySelector('.reveal-viewport');
-          const snapPoints = Array.from(document.querySelectorAll('.scroll-snap-point'));
-          if (viewport && snapPoints[idx]) {
-            const top = snapPoints[idx].getBoundingClientRect().top + viewport.scrollTop;
-            viewport.scrollTo({ top, behavior: 'smooth' });
-          } else if (sections[idx]) {
-            sections[idx].scrollIntoView({ behavior: 'smooth', block: 'start' });
-          }
+        const viewport = document.querySelector('.reveal-viewport');
+        const snapPoints = Array.from(document.querySelectorAll('.scroll-snap-point'));
+        if (viewport && snapPoints[idx]) {
+          const top = snapPoints[idx].getBoundingClientRect().top + viewport.scrollTop;
+          viewport.scrollTo({ top, behavior: 'smooth' });
+        } else if (sections[idx]) {
+          sections[idx].scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
         menu.classList.remove('is-open');
         trigger.setAttribute('aria-expanded', 'false');
